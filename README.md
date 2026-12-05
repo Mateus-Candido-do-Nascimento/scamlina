@@ -52,9 +52,9 @@ Uma caixa só. A pessoa cola o que recebeu, e o ScamLina responde **OFICIAL / N�
   - frases de golpe (pede senha ou código, 12 palavras, Pix para pessoa física, ganho garantido, "conecte sua carteira", urgência, troca de número)
   - mensagem que **copia um código verdadeiro** mas pede as 12 palavras
 - **Antes de assinar:** decodifica transações fictícias (`approve`, `increaseAllowance`, `transfer`, `transferFrom`, `setApprovalForAll`, `permit`, `deposit` e `redeem` de cotas). Mostra **função, parâmetros, contrato**, alerta de **autorização ilimitada**, **endereço desconhecido** e **dinheiro indo para OUTRA carteira**. Também traz a **simulação do saldo antes e depois**, a tabela de **quem ganha permissão** e o resumo em 1 ou 2 frases. A estrutura (validação + sinais + simulação de ativos + exposições) se inspira no desenho público de scanners de transação de mercado.
-- **Faixa de blocos ao vivo** no topo (clique num cubo para abrir o bloco no explorador) e veredito em forma de recibo.
+- **Barra de blocos ao vivo** no alto do cartão do produto (cada quadrado é um bloco; o verde guarda o hash do registro; clique para abrir na pílula Blockchain) e veredito grande com cor no topo do resultado.
 
-### 2. Pós-quântico (aba própria)
+### 2. Pós-quântico (pílula própria no cartão do produto)
 
 O ScamLina já faz, no que controla, a migração que a Hyperliquid só vai propor em 2027:
 
