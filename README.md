@@ -24,7 +24,7 @@ Uma página só, de cima para baixo:
 
 1. **Topo:** "Isso é mesmo da Glina? Confira antes de clicar." e o botão **Verificar agora**.
 2. **Cartão do produto**, com quatro pílulas:
-   - **Verificar:** cola-se link, código , carteira, telefone, @perfil, mensagem ou transação. A resposta é OFICIAL, NÃO RECONHECIDO ou REVOGADO, com risco e explicação.
+   - **Verificar:** cola-se link, código `GLN-XXXX-XXXX`, carteira, telefone, @perfil, mensagem ou transação. A resposta é OFICIAL, NÃO RECONHECIDO ou REVOGADO, com risco e explicação.
    - **Antes de assinar:** traduz a transação: função, quem ganha permissão, quanto, e o saldo antes e depois.
    - **Pós-quântico:** linha do tempo do momento atual, simulação do ataque quântico e prontidão de cada camada.
    - **Blockchain:** o contrato Solidity rodando numa EVM no navegador, com blocos, transações, eventos e o console "tente burlar o contrato".
