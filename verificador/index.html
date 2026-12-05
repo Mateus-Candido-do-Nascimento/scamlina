@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,7 +16,7 @@
 :root{color-scheme:light dark;
  --bg:light-dark(#f4f2ed,#241f1b);--card:light-dark(#fffdf9,#302b25);--card2:light-dark(#eae6dc,#3c352d);--ink:light-dark(#241f1b,#f2efe7);--muted:light-dark(#6c6a66,#c0b8ab);
  --cafe:#241f1b;--bronze:light-dark(#a0805a,#cfaf85);--rose:#be9983;--linha:light-dark(#e2dccf,#4a4238);
- --ok:light-dark(#466952,#a6c6af);--okbg:light-dark(#e6eee7,#2f3a31);--at:light-dark(#836323,#e0c785);--atbg:light-dark(#f5ecd6,#3b3324);--pe:light-dark(#9e5047,#e6a399);--pebg:light-dark(#f5e2de,#3e2b27);
+ --ok:light-dark(#1f7a4a,#5fd39a);--okbg:light-dark(#dcf3e6,#173a28);--at:light-dark(#8a5d00,#f5c04e);--atbg:light-dark(#fbefd2,#40321a);--pe:light-dark(#b8352e,#ff7b70);--pebg:light-dark(#fbe1de,#4d1f1b);
  --mono:ui-monospace,"Cascadia Mono",Consolas,monospace}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -34,8 +34,6 @@ nav{display:flex;gap:2px;flex-wrap:wrap}
 nav a{color:var(--muted);text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center}
 nav a:hover{color:var(--ink);background:var(--card2)}
 nav a[aria-current]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--bronze);border-radius:0}
-.hero{background:linear-gradient(180deg,var(--card2),var(--bg))}
-.hero .in{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between}
 h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;margin:0;font-weight:700;text-wrap:balance}
 .tag{margin:8px 0 0;color:var(--muted);font-size:17px}
 .pq{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:8px 14px;border-radius:99px;background:var(--cafe);color:#f4f2ed;font-weight:600;font-size:14px;text-decoration:none}
@@ -127,6 +125,48 @@ tr.destaque td{background:var(--atbg);transition:background 1s}
 .qv{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:10px 0}
 .qv div{border:1px solid var(--linha);border-radius:14px;padding:14px;background:var(--card)}
 .qv b{display:block;font-family:"Exo 2";font-size:17px}
+/* revisão de design: faixa de status, topo do verificador, veredito grande, blocos planos */
+.faixa{background:var(--card);border-bottom:1px solid var(--linha)}
+.faixa .in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:8px max(5vw,16px)}
+.faixa .cadeia{flex:1 1 320px;max-width:none;margin:0;padding:6px 2px;scrollbar-width:none}
+.faixa .cadeia::-webkit-scrollbar{display:none}
+.faixa .aovivo{flex:none}
+.selo{flex:none;border-radius:99px;padding:6px 14px 6px 8px;font-size:13px;max-width:none;gap:8px;border:1px solid var(--linha)}
+.selo i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px;color:#16120f;flex:none}
+.selo.ok{background:var(--okbg);border-color:color-mix(in srgb,var(--ok) 45%,transparent)}.selo.ok i{background:var(--ok)}
+.selo.mau{background:var(--pebg);border-color:var(--pe)}.selo.mau i{background:var(--pe)}
+.selo b{font-size:13px}
+.bloco{display:flex;flex-direction:column;align-items:center}
+.bloco .q{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font:700 13px "Exo 2",Inter,sans-serif;background:var(--card2);border:1.5px solid #6b5c49;color:var(--ink);transition:transform .2s}
+.bloco:hover .q{transform:translateY(-2px);border-color:var(--bronze)}
+.bloco.ancora .q{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.bloco.recusado .q{background:var(--pebg);border-color:var(--pe);color:var(--pe)}
+.bloco.ancora::before{content:none}
+.faixa .elo{flex:0 0 14px;height:2px;margin:0;background:#6b5c49;border-radius:2px}
+.topo-v{margin:4px 0 22px}
+.sobre{margin:0 0 6px;color:var(--bronze);font:700 13px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.topo-v h1{font-size:clamp(34px,5vw,58px)}
+.topo-v .tag{max-width:62ch;font-size:18px}
+.rot{display:block;font:700 20px "Exo 2",Inter,sans-serif;margin:0 0 10px}
+textarea#entrada{min-height:132px;font-size:17px;border-width:2px}
+button.pri.grande{margin-top:12px;min-height:54px;font-size:17px;padding-inline:36px;border-radius:14px}
+.chips .nota{align-self:center;margin-right:2px}
+.chip{min-height:34px;padding:5px 13px;border-radius:99px;font-size:13.5px;background:transparent;color:var(--muted)}
+.chip:hover{color:var(--ink);border-color:var(--bronze)}
+.entrada .pq{margin-top:4px}
+h2{font-size:28px}
+.lead{font-size:16px;max-width:66ch}
+.veredito{display:flex;align-items:center;gap:16px;margin:-22px -22px 16px;padding:20px 22px;border-radius:17px 17px 0 0;color:#fff}
+.veredito i{flex:none;width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font:800 30px "Exo 2",Inter,sans-serif;font-style:normal}
+.veredito small{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.veredito strong{display:block;font:700 clamp(26px,3.4vw,36px)/1.05 "Exo 2",Inter,sans-serif}
+.veredito .risco{margin-left:auto;align-self:flex-start;background:rgba(0,0,0,.2);border-radius:99px;padding:4px 12px;font-size:13px;font-weight:700;white-space:nowrap}
+.v-baixo{background:linear-gradient(135deg,#2f9e64,#1f7a4a)}
+.v-atencao{background:linear-gradient(135deg,#f0b43c,#c48812);color:#1f1a14}
+.v-perigo{background:linear-gradient(135deg,#e5534b,#b3322b)}
+.grade.q1{grid-template-columns:minmax(0,1fr)}.q1 .tempo dd{max-width:80ch}
+.titulo-r{font:700 21px/1.25 "Exo 2",Inter,sans-serif;margin:4px 0 6px}
+@media(max-width:600px){.faixa .aovivo{display:none}.faixa .in{padding-block:6px;gap:6px}.selo{width:100%}.veredito{gap:12px;padding:16px}.veredito i{width:44px;height:44px;font-size:24px}.veredito .risco{display:none}.chip{min-height:40px}button.pri.grande{width:100%}.topo-v .tag{font-size:16px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -136,31 +176,33 @@ tr.destaque td{background:var(--atbg);transition:background 1s}
   <nav aria-label="Seções">
     <a href="#verificar">Verificar</a>
     <a href="#assinar">Antes de assinar</a>
-    <a href="#testes">Testes</a>
-    <a href="#protocolo">Protocolo</a>
-    <a href="#explorador">Explorador</a>
     <a href="#quantico">Pós-quântico</a>
-    <a href="#registro">Registro assinado</a>
+    <a href="#explorador">Blockchain</a>
+    <a href="#testes">Testes</a>
+    <a href="#registro">Registro</a>
+    <a href="#protocolo">Protocolo</a>
   </nav>
 </div></header>
-<section class="band hero" aria-label="Apresentação">
-  <div class="in">
-    <div><h1>Verifique antes de investir.</h1><p class="tag">Verifique. Entenda. Invista com segurança. Confira em 10 segundos se um link, código, carteira ou transação é mesmo da Glina.</p><a class="pq" href="#quantico"><i aria-hidden="true"></i>Pronto para a era pós-quântica · registro assinado com ML-DSA-65 (NIST FIPS 204)</a></div>
-    <div class="selo" id="selo" role="status"><span>Conferindo a assinatura do registro oficial…</span></div>
-  </div>
+<div class="faixa"><div class="in">
+  <span class="aovivo">Rede de teste ao vivo</span>
   <div class="cadeia" id="cadeia" aria-label="Últimos blocos da rede de teste (clique para abrir no explorador)"></div>
-</section>
+  <div class="selo" id="selo" role="status"><span>Conferindo a assinatura do registro oficial…</span></div>
+</div></div>
 
 <main class="band">
   <section id="v-verificar">
+    <div class="topo-v">
+      <p class="sobre">Verifique antes de investir</p>
+      <h1>Isso é mesmo da Glina?</h1>
+      <p class="tag">Cole um link, código, carteira, mensagem ou transação. Em 10 segundos você sabe se é oficial, antes de clicar, pagar ou assinar.</p>
+    </div>
     <div class="grade">
-      <div>
-        <h2>Cole aqui o que você recebeu</h2>
-        <p class="lead">Link, código do comunicado (GLN-XXXX-XXXX), carteira, telefone, @perfil, a mensagem inteira ou uma transação. A ScamLina descobre o tipo sozinha.</p>
-        <label for="entrada" class="nota">O que você quer conferir?</label>
+      <div class="entrada">
+        <label for="entrada" class="rot">Cole aqui o que você recebeu</label>
         <textarea id="entrada" placeholder="Ex.: https://app.glina.tech  ·  GLN-7K3F-92QA  ·  0x1f9e…2c0d  ·  “Oi, sou seu assessor, mudei de número…”"></textarea>
+        <button class="pri grande" id="conferir">Conferir agora</button>
         <div class="chips" id="exemplos" aria-label="Exemplos"></div>
-        <button class="pri" id="conferir">Conferir</button>
+        <a class="pq" href="#quantico"><i aria-hidden="true"></i>Pronto para a era pós-quântica · ML-DSA-65 (NIST FIPS 204)</a>
         <p class="nota">Cenário e dados fictícios (Hacklab Glina 2026). Nada sai do seu navegador: a conferência é feita aqui, contra um registro assinado digitalmente pela empresa.</p>
       </div>
       <div class="cartao" id="resultado" aria-live="polite"><p class="vazio">O resultado aparece aqui, com o carimbo, os motivos e a explicação em português.</p></div>
@@ -244,7 +286,7 @@ tr.destaque td{background:var(--atbg);transition:background 1s}
   <section id="v-quantico" hidden>
     <div class="exp-topo"><h2 style="margin:0">O golpe do futuro é falsificar a assinatura oficial</h2><span class="aovivo">pronto para a era pós-quântica</span></div>
     <p class="lead">Todo verificador antigolpe depende de uma assinatura digital, e quase todas usam ECDSA, que um computador quântico grande quebra com o algoritmo de Shor. Quem quebrar a chave da empresa emite comunicados "oficiais" perfeitos, e o verificador passa a confirmar o golpe. Por isso o ScamLina já assina o registro oficial também com <b>ML-DSA-65</b>, o padrão pós-quântico do NIST (FIPS 204), e só aceita o registro se as duas assinaturas conferirem.</p>
-    <div class="grade">
+    <div class="grade q1">
       <div class="cartao">
         <h3 style="margin-top:0">O momento atual</h3>
         <dl class="tempo">
@@ -310,7 +352,6 @@ async function sha256hex(t) {
   const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
   return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
 }
-const CUBO = (a,b,c,chk) => '<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 5 L55 18 L30 31 L5 18Z" fill="'+a+'"/><path d="M5 18 L30 31 V57 L5 44Z" fill="'+b+'"/><path d="M55 18 L30 31 V57 L55 44Z" fill="'+c+'"/>' + (chk ? '<path d="M20 18 L28 24 L42 12" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' : '') + '</svg>';
 const SW = window.ScamLinaWeb || null;
 let cadeia = null, ultimoVisto = -1;
 const fmtCota = v => (Number(v) / 1e18).toLocaleString('pt-BR', {maximumFractionDigits: 2});
@@ -322,9 +363,8 @@ function desenharCadeia() {
     })
     : AN ? AN.blocos.slice().reverse().map(b => ({numero: b.numero, hash: b.hash, ancora: b.numero === AN.bloco})) : [];
   $('#cadeia').innerHTML = lista.map(b =>
-    '<button class="bloco' + (b.ancora ? ' ancora' : '') + (b.recusado ? ' recusado' : '') + (b.numero > ultimoVisto && ultimoVisto >= 0 ? ' novo' : '') + '" data-bloco="' + b.numero + '" aria-label="Abrir bloco ' + b.numero + ' no explorador">' +
-    (b.ancora ? CUBO('#8fb79a','#466952','#34513f',1) : b.recusado ? CUBO('#e2b3a9','#be7a6e','#9e5047',0) : CUBO('#d2b48a','#a0805a','#7d6142',0)) +
-    '<b>#' + esc(b.numero) + '</b><code>' + esc(curto(b.hash)) + '</code></button>').join('<span class="elo" aria-hidden="true"></span>');
+    '<button class="bloco' + (b.ancora ? ' ancora' : '') + (b.recusado ? ' recusado' : '') + (b.numero > ultimoVisto && ultimoVisto >= 0 ? ' novo' : '') + '" data-bloco="' + b.numero + '" title="bloco #' + b.numero + ' · ' + curto(b.hash) + (b.ancora ? ' · âncora do registro' : '') + '" aria-label="Abrir bloco ' + b.numero + ' no explorador">' +
+    '<span class="q">' + esc(b.numero) + '</span></button>').join('<span class="elo" aria-hidden="true"></span>');
   if (lista.length) ultimoVisto = Math.max(ultimoVisto, lista[lista.length - 1].numero);
   const c = $('#cadeia'); c.scrollLeft = c.scrollWidth;
 }
@@ -409,27 +449,30 @@ async function conferirSelo() {
   registro = v.valido ? v.registro : null;
   const r = v.valido ? JSON.parse(conteudoAtual) : null;
   $('#selo').innerHTML = v.valido
-    ? '<span style="font-size:22px">✔</span><span><b>Registro oficial verificado</b><br>assinatura híbrida ECDSA + ML-DSA-65 (pós-quântica) · versão ' + esc(r.versao) + (bateCadeia ? ' · hash confere com o bloco #' + esc(blocoAncora) : '') + '</span>'
-    : '<span style="font-size:22px">✖</span><span><b>Assinatura inválida</b><br>registro adulterado' + (!ve.valido ? ' · ECDSA falhou' : '') + (!pq ? ' · ML-DSA falhou' : '') + (!bateCadeia ? ' · hash difere da blockchain' : '') + '</span>';
+    ? '<i>✓</i><span><b>Registro oficial verificado</b> · ECDSA + ML-DSA-65 · v' + esc(r.versao) + (bateCadeia ? ' · âncora no bloco #' + esc(blocoAncora) : '') + '</span>'
+    : '<i>!</i><span><b>Registro adulterado</b>' + (!ve.valido ? ' · ECDSA falhou' : '') + (!pq ? ' · ML-DSA falhou' : '') + (!bateCadeia ? ' · hash difere da blockchain' : '') + '</span>';
   if (AN) $('#ancora').innerHTML = [
     ['Rede', cadeia ? 'EVM no navegador (ethereumjs), mesmo bytecode do laboratório' : AN.rede], ['Contrato CotaGLN', '<code>' + esc(cadeia ? cadeia.endereco : AN.contrato) + '</code>'],
     ['Função', '<code>' + esc(AN.funcao) + '</code>'], ['Bloco', '<span>#' + esc(blocoAncora) + ' · <a href="#explorador">abrir no explorador</a></span>'],
     ['Hash ancorado', '<code>' + esc(hashVivo || AN.hash_registro) + '</code>'], ['Laboratório (Python, py-evm)', '<span>chain ' + esc(AN.chain_id) + ' · bloco #' + esc(AN.bloco) + ' · <code>' + esc(curto(AN.hash_registro)) + '</code></span>'], ['Hash do registro exibido', '<code>' + esc(hashAtual) + '</code>'],
     ['Resultado', bateCadeia ? '<b class="r-baixo">✔ iguais: é o registro publicado on-chain</b>' : '<b class="r-perigo">✖ diferentes: registro não é o publicado</b>']
   ].map(([k, val]) => '<dt>' + esc(k) + '</dt><dd>' + (String(val).startsWith('<') ? val : esc(val)) + '</dd>').join('');
-  $('#selo').style.background = v.valido ? 'rgba(95,211,154,.18)' : 'rgba(255,138,128,.3)';
+  $('#selo').className = 'selo ' + (v.valido ? 'ok' : 'mau');
   $('#conteudo').textContent = JSON.stringify(JSON.parse(conteudoAtual), null, 2);
   $('#assin').textContent = (RA.algoritmo_pq ? 'pós-quântica: ' + RA.algoritmo_pq + ' · ' + (pq ? 'confere' : 'NÃO confere') + '\nassinatura ML-DSA (' + atob(RA.assinatura_pq).length + ' bytes, base64, início):\n' + RA.assinatura_pq.slice(0, 160) + '…\nchave pública ML-DSA (' + atob(RA.chave_publica_pq).length + ' bytes, início):\n' + RA.chave_publica_pq.slice(0, 120) + '…\n\n' : '') + 'clássica: ' + RA.algoritmo + '\nassinatura (r||s, base64):\n' + RA.assinatura + '\n\nchave pública (JWK):\n' + JSON.stringify(RA.chave_publica, null, 2) + '\n\nverificação: ' + (v.valido ? 'VÁLIDA' : 'INVÁLIDA');
   if ($('#entrada').value.trim()) conferir();
 }
 
+function veredito(risco, texto, extra) {
+  return '<div class="veredito v-' + risco + '"><i>' + ICONE[risco] + '</i><div><small>Veredito ScamLina</small><strong>' + esc(texto) + '</strong></div>' + (extra ? '<span class="risco">' + esc(extra) + '</span>' : '') + '</div>';
+}
 function cartaoResultado(r) {
-  if (!registro) return '<span class="carimbo r-perigo"><i>!</i>SEM REGISTRO VÁLIDO</span><p>A assinatura do registro oficial não confere. A ScamLina não responde com base em dados adulterados.</p>';
+  if (!registro) return veredito('perigo', 'SEM REGISTRO VÁLIDO', '') + '<p>A assinatura do registro oficial não confere. A ScamLina não responde com base em dados adulterados.</p>';
   if (r.tipo === 'vazio') return '<p class="vazio">Cole algo à esquerda.</p>';
   const tipos = {link:'Link',codigo:'Código de comunicado',carteira:'Carteira',telefone:'Telefone',perfil:'Perfil',texto:'Mensagem',transacao:'Transação'};
-  let h = '<div class="recibo-topo"><span class="carimbo r-' + r.risco + '"><i>' + ICONE[r.risco] + '</i>' + CARIMBO[r.veredito] + '</span><span class="pilula r-' + r.risco + '">Risco: ' + LC.NOME_RISCO[r.risco] + '</span></div>' +
+  let h = veredito(r.risco, CARIMBO[r.veredito], 'Risco: ' + LC.NOME_RISCO[r.risco]) +
+    '<p class="titulo-r">' + esc(r.titulo) + '</p>' +
     '<p class="nota" style="margin:0">Tipo detectado: ' + esc(tipos[r.tipo] || r.tipo) + ' · conferido contra o registro v' + esc(registro.versao) + '</p>' +
-    '<p style="margin:6px 0"><b style="font-size:20px">' + esc(r.titulo) + '</b></p>' +
     (r.motivos.length ? '<ul class="motivos">' + r.motivos.map(m => '<li>' + esc(m) + '</li>').join('') + '</ul>' : '');
   if (r.decodificacao) h += detalheTx(r.decodificacao, true);
   return h + '<div class="lina">' + linaSvg() + '<p><b>ScamLina explica:</b> ' + esc(r.decodificacao ? linaTx(r.decodificacao) : r.lina) + '</p></div>';
@@ -460,9 +503,10 @@ function detalheTx(d, curto) {
 function conferir() { $('#resultado').innerHTML = cartaoResultado(LC.verificar($('#entrada').value, registro || {dominios:[{host:'x'}]})); }
 
 const EXEMPLOS = [['Link oficial','https://app.glina.tech/login'],['Link falso','https://gl1na.tech/login'],['Código válido','GLN-7K3F-92QA'],['Código falso','GLN-8X2P-1KQ9'],['Carteira envenenada','0x1f9eaa11bb22cc33dd44ee55ff66aa77bb882c0d'],['Falso assessor', casos.find(c => c.descricao === 'Falso assessor pedindo Pix').entrada],['Perfil falso','@glina.oficial.invest']];
-$('#exemplos').innerHTML = EXEMPLOS.map((e, i) => '<button class="chip" data-i="' + i + '">' + esc(e[0]) + '</button>').join('');
-$('#exemplos').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; $('#entrada').value = EXEMPLOS[b.dataset.i][1]; conferir(); });
-$('#conferir').addEventListener('click', conferir);
+$('#exemplos').innerHTML = '<span class="nota">Experimente:</span>' + EXEMPLOS.map((e, i) => '<button class="chip" data-i="' + i + '">' + esc(e[0]) + '</button>').join('');
+const mostrarResultado = () => { if (innerWidth < 860) $('#resultado').scrollIntoView({behavior: 'smooth', block: 'start'}); };
+$('#exemplos').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; $('#entrada').value = EXEMPLOS[b.dataset.i][1]; conferir(); mostrarResultado(); });
+$('#conferir').addEventListener('click', () => { conferir(); mostrarResultado(); });
 $('#entrada').addEventListener('keydown', ev => { if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) conferir(); });
 
 const txCasos = casos.filter(c => c.grupo === 'Transação');
@@ -471,7 +515,7 @@ $('#eu').textContent = LC.CARTEIRA_DEMO;
 function decodificar() {
   if (!registro) { $('#txres').innerHTML = cartaoResultado({}); return; }
   const d = LC.decodificarTransacao($('#txin').value, registro);
-  $('#txres').innerHTML = '<div class="recibo-topo"><span class="carimbo r-' + d.risco + '"><i>' + ICONE[d.risco] + '</i>' + LC.NOME_RISCO[d.risco].toUpperCase() + '</span><span class="nota">prévia da assinatura</span></div>' +
+  $('#txres').innerHTML = veredito(d.risco, d.risco === 'perigo' ? 'NÃO ASSINE' : d.risco === 'atencao' ? 'ATENÇÃO' : 'SEM ALERTAS', 'Risco: ' + LC.NOME_RISCO[d.risco]) +
     '<p style="font-size:18px;margin:0"><b>' + esc(d.resumo) + '</b></p>' + detalheTx(d, false) +
     '<div class="lina">' + linaSvg() + '<p><b>ScamLina explica:</b> ' + esc(linaTx(d)) + '</p></div>';
 }
@@ -515,6 +559,7 @@ $('#restaurar').addEventListener('click', () => { conteudoAtual = RA.conteudo; c
 const VIEWS = ['verificar', 'assinar', 'testes', 'protocolo', 'explorador', 'quantico', 'registro'];
 function rota() {
   const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'verificar';
+  if ($('#v-' + v).hidden) scrollTo(0, 0);
   VIEWS.forEach(n => { $('#v-' + n).hidden = n !== v; });
   document.querySelectorAll('nav a').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + v));
   const ativo = document.querySelector('nav a[aria-current]'), nv = ativo && ativo.parentElement;

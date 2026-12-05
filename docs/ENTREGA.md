@@ -27,12 +27,15 @@ Cenário e dados 100% fictícios. Testes só na cópia local do time.
 O código, os testes e os rascunhos dos documentos foram gerados com o Claude (Anthropic), que também executou os testes e produziu os números apresentados. O participante escolheu o desafio, definiu o escopo e deu as direções do projeto (incluindo blockchain local, identidade visual e a parte pós-quântica). O vídeo foi gravado pelo Claude dirigindo o próprio site num navegador, só com legendas. Nenhum dado pessoal real foi usado no cenário.
 
 ## Vídeo pitch
-Arquivo pronto: `video/scamlina-pitch.mp4` (2min31s, 1280×720, legendado, sem narração). Para o formulário, suba no YouTube como "não listado" e cole o link. Regravar: `npm run video`.
+Arquivo pronto: `video/scamlina-pitch.mp4` (1min31s, 1280×720, legendado, sem narração). Para o formulário, suba no YouTube como "não listado" e cole o link. Regravar: `npm run video`.
 
-### Roteiro antigo (referência)
-- **0:00–0:25 · Problema.** "Golpista manda: 'sou seu assessor, mudei de número, faz um Pix'. Como você sabe se é da Glina?"
-- **0:25–1:15 · Verificar.** Colar o link `gl1na.tech`, depois o código válido, depois a mensagem do falso assessor. Mostrar o carimbo e a explicação.
-- **1:15–1:50 · Antes de assinar.** Exemplo "Aprovação ilimitada a desconhecido": ILIMITADO, saldo, permissões.
-- **1:50–2:10 · Confiança.** Aba Registro: "Simular registro adulterado", e o selo fica vermelho. Aba Testes: 0 falsos positivos.
-- **2:10–2:45 · Laboratório.** Rodar `pytest -v`: 25 verdes, cada ataque funciona no vulnerável e falha no seguro.
-- **2:45–3:00 · Fecho.** "Conferir antes de agir, entender antes de assinar, e um sistema que prova que fechou as portas."
+### Roteiro (11 cenas)
+- **0:00 · Gancho.** A mensagem do falso assessor chega no celular: "Isso é mesmo da Glina?"
+- **0:06 · Verificar.** A mensagem colada dá PERIGO; o link `gl1na.tech` não é reconhecido; o código verdadeiro dá OFICIAL.
+- **0:29 · Antes de assinar.** Aprovação ilimitada a um endereço desconhecido: NÃO ASSINE.
+- **0:39 · Momento atual.** Hyperliquid e a troca do ECDSA: o golpe do futuro é falsificar a assinatura oficial.
+- **0:48 · Simulação quântica.** Verificador só com ECDSA diz OFICIAL; o ScamLina recusa (ML-DSA-65 não confere).
+- **1:00 · Blockchain.** Painel invadido manda emitir 20.000 cotas e o contrato recusa.
+- **1:10 · Números.** 35/36 acertos, 21/21 golpes, 0 falsos positivos.
+- **1:17 · Laboratório.** 33 testes: cada ataque passa no vulnerável e falha no seguro.
+- **1:24 · Fecho.** Logo e "Confira antes de agir. Entenda antes de assinar."

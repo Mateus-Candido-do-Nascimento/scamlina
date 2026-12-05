@@ -4,7 +4,7 @@ import { chromium } from 'playwright-core';
 const nav = await chromium.launch({ channel: 'msedge' });
 const ctx = await nav.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
 const pg = await ctx.newPage();
-for (const v of ['verificar', 'assinar', 'testes', 'protocolo', 'explorador', 'registro']) {
+for (const v of ['verificar', 'assinar', 'testes', 'protocolo', 'explorador', 'quantico', 'registro']) {
   await pg.goto(process.argv[2] + '#' + v); await pg.waitForTimeout(2500);
   const r = await pg.evaluate(() => {
     const W = document.documentElement.clientWidth, largos = [];
