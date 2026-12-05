@@ -100,7 +100,7 @@ pre{overflow-x:auto;background:var(--card2);border:1px solid var(--linha);border
 main a{color:var(--bronze);font-weight:600}
 footer{max-width:1240px;margin:auto;color:var(--muted);font-size:14px;display:flex;gap:12px;align-items:center}
 footer .logo{width:28px;height:28px}
-@media(max-width:600px){.kv{grid-template-columns:minmax(0,1fr)}.wm{font-size:22px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}}
+@media(max-width:600px){.topbar .in{padding-block:6px;gap:2px}nav{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none;margin-inline:-6px}nav::-webkit-scrollbar{display:none}nav a{flex:none;white-space:nowrap;padding:8px 10px;font-size:14px}.metricas{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.metricas div{padding:12px}.metricas.exp b{font-size:22px}.kv{grid-template-columns:minmax(0,1fr)}.wm{font-size:22px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}}
 .aovivo{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ok);background:var(--okbg);border-radius:99px;padding:4px 12px}
 .aovivo::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulso 1.6s infinite}
 @keyframes pulso{50%{opacity:.25}}
@@ -470,6 +470,8 @@ function rota() {
   const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'verificar';
   VIEWS.forEach(n => { $('#v-' + n).hidden = n !== v; });
   document.querySelectorAll('nav a').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + v));
+  const ativo = document.querySelector('nav a[aria-current]'), nv = ativo && ativo.parentElement;
+  if (nv && nv.scrollWidth > nv.clientWidth) nv.scrollTo({left: ativo.offsetLeft - (nv.clientWidth - ativo.offsetWidth) / 2, behavior: 'smooth'});
 }
 addEventListener('hashchange', rota); rota();
 

@@ -32,39 +32,39 @@ writeFileSync(join(AQUI, 'laboratorio.html'), `<!doctype html><meta charset="utf
 // ---------- roteiro ----------
 const CENAS = [
   { id: '00-capa', legenda: 'Golpista: “sou seu assessor, mudei de número, faz um Pix”. Como saber se é mesmo da Glina?',
-    fala: 'Você recebe uma mensagem: sou seu assessor da Glina, mudei de número, faz um Pix. Como saber se é verdade? Este é o ScamLina, do desafio dez do Hacklab Glina.',
+    fala: 'Mensagem no celular: sou seu assessor da Glina, mudei de número, faz um Pix. É verdade? Este é o ScamLina.',
     acao: async (p) => { await capa(p, 'Não caia no golpe nem deixe invadir', 'Hacklab Glina 2026 · Desafio 10'); } },
   { id: '01-link', legenda: 'Cole o que recebeu. “gl1na.tech” troca o i pelo número 1: perigo.',
-    fala: 'Cole qualquer coisa que recebeu. Este link troca o i pelo número um. O ScamLina compara com o registro oficial, assinado pela empresa, e marca perigo.',
+    fala: 'Cole o que recebeu. Este link troca o i pelo número um. Comparado ao registro oficial, assinado pela empresa, é perigo.',
     acao: async (p) => { await tirarCapa(p); await p.fill('#entrada', ''); await clicar(p, '#entrada'); await p.type('#entrada', 'https://gl1na.tech/login', { delay: 70 }); await clicar(p, '#conferir'); } },
   { id: '02-codigo', legenda: 'Código verdadeiro: OFICIAL. Mensagem do falso assessor: PERIGO, com a explicação em português.',
-    fala: 'Um código de comunicado verdadeiro aparece como oficial. Já a mensagem do falso assessor, com troca de número, Pix para pessoa física e rentabilidade garantida, é perigo. E a explicação vem em português simples.',
+    fala: 'Um código verdadeiro aparece como oficial. Já o falso assessor, com Pix para pessoa física e rentabilidade garantida, é perigo, explicado em português simples.',
     acao: async (p) => { await clicar(p, '#exemplos .chip:nth-child(3)'); await espera(4500); await clicar(p, '#exemplos .chip:nth-child(6)'); await espera(2500); await rolar(p, '#resultado .lina', 'center'); } },
   { id: '03-assinar', legenda: 'Antes de assinar: autorização ILIMITADA para um endereço desconhecido. Não assine.',
-    fala: 'Antes de assinar, o ScamLina traduz a transação. Aqui, uma autorização ilimitada para um endereço desconhecido: ele poderia levar todo o saldo depois. Eu não assinaria.',
+    fala: 'Antes de assinar, o ScamLina traduz a transação: autorização ilimitada para um endereço desconhecido. Ele poderia levar todo o saldo depois.',
     acao: async (p) => { await rolar(p, 'body', 'start'); await clicar(p, 'nav a[href="#assinar"]'); await espera(800);
       const v = await p.$eval('#txex', (s) => [...s.options].find((o) => /ilimitada a desconhecido/i.test(o.text)).value);
       await clicar(p, '#txex'); await p.selectOption('#txex', v); await espera(1800); await rolar(p, '#txres table', 'center'); } },
   { id: '04-explorador', legenda: 'Uma EVM de verdade no navegador, executando o contrato Solidity CotaGLN. Cada transação vira um bloco.',
-    fala: 'Agora, a blockchain. Uma máquina virtual Ethereum de verdade roda dentro do navegador, executando o contrato Solidity CotaGLN. Cada ação vira uma transação, e cada transação, um bloco encadeado ao anterior.',
+    fala: 'Agora, a blockchain: o contrato Solidity CotaGLN roda numa máquina virtual Ethereum de verdade, dentro do navegador. Cada transação vira um bloco.',
     acao: async (p) => { await rolar(p, 'body', 'start'); await clicar(p, 'nav a[href="#explorador"]'); await espera(1500); await rolar(p, '#kpis', 'center'); } },
   { id: '05-ataque', legenda: 'Painel invadido manda emitir 20.000 cotas: o contrato recusa. Atacante também é barrado.',
-    fala: 'Imagine que invadiram o painel e mandaram emitir vinte mil cotas. O contrato recusa: valor fora do limite. Um atacante tentando emitir para si mesmo também é barrado. As tentativas ficam registradas na cadeia, em vermelho.',
+    fala: 'Painel invadido mandando emitir vinte mil cotas? O contrato recusa. Atacante emitindo para si mesmo? Barrado também. As tentativas ficam na cadeia, em vermelho.',
     acao: async (p) => { await rolar(p, '#ataques', 'center'); await clicar(p, '#ataques [data-a="limite"]'); await espera(4200); await clicar(p, '#ataques [data-a="atacante"]'); await espera(3000); await rolar(p, 'body', 'start'); } },
   { id: '06-quantico', legenda: 'Pós-quântico: o registro já tem dupla assinatura, ECDSA + ML-DSA-65 (FIPS 204).',
-    fala: 'E fomos além. Computadores quânticos vão quebrar a assinatura usada hoje pelas carteiras. A Hyperliquid anunciou que só vai propor a troca em 2027. O ScamLina já assina o registro oficial duas vezes: com a assinatura clássica e com M L D S A sessenta e cinco, o padrão pós-quântico do NIST.',
+    fala: 'E fomos além: computadores quânticos vão quebrar as assinaturas de hoje. A Hyperliquid só vai propor a troca em 2027. O ScamLina já assina o registro também com M L D S A sessenta e cinco, o padrão pós-quântico do NIST.',
     acao: async (p) => { await rolar(p, '#quantico', 'start'); await espera(5000); await rolar(p, '#tabexpostas', 'center'); } },
   { id: '07-adulterado', legenda: 'Registro adulterado: as duas assinaturas falham e o hash não bate com a blockchain.',
-    fala: 'Se alguém adulterar o registro oficial, as duas assinaturas falham, o hash deixa de bater com o bloco ancorado, e o ScamLina se recusa a responder.',
+    fala: 'Registro adulterado? As duas assinaturas falham, o hash não bate com a blockchain, e o ScamLina se recusa a responder.',
     acao: async (p) => { await rolar(p, 'body', 'start'); await clicar(p, 'nav a[href="#registro"]'); await espera(900); await rolar(p, '#adulterar', 'center'); await clicar(p, '#adulterar'); await espera(1200); await rolar(p, 'body', 'start'); await espera(3500); await p.click('#restaurar'); } },
   { id: '08-testes', legenda: '35/36 acertos · 21/21 golpes detectados · 0 falsos positivos.',
-    fala: 'Medimos tudo: trinta e cinco de trinta e seis acertos, vinte e um de vinte e um golpes detectados, e zero falsos positivos.',
+    fala: 'Resultado: trinta e cinco de trinta e seis acertos, todos os golpes detectados e zero falsos positivos.',
     acao: async (p) => { await clicar(p, 'nav a[href="#testes"]'); await espera(900); await rolar(p, '#metricas', 'center'); } },
-  { id: '09-lab', legenda: 'Laboratório: SQL injection, XSS, IDOR, upload malicioso, força bruta. 33 testes, ataque passa no vulnerável e falha no seguro.',
-    fala: 'Do lado da empresa, um laboratório com modo vulnerável e modo seguro: injeção de SQL, XSS, acesso a dados de outro investidor, upload malicioso e força bruta. Trinta e três testes provam que cada ataque funciona no vulnerável e falha no seguro.',
+  { id: '09-lab', legenda: 'Laboratório: 33 testes. Cada ataque passa no modo vulnerável e falha no seguro.',
+    fala: 'Do lado da empresa, um laboratório com modo vulnerável e modo seguro. Trinta e três testes provam que cada ataque funciona no vulnerável e falha no seguro.',
     acao: async (p) => { await p.goto(LAB); await prepararPagina(p); } },
   { id: '10-protocolo', legenda: 'Golpe em andamento: detectar, revogar no registro assinado, conter, comunicar, cuidar das vítimas.',
-    fala: 'E se o golpe já começou, o protocolo dos primeiros trinta minutos: detectar, revogar no registro assinado, conter, comunicar e cuidar das vítimas.',
+    fala: 'Golpe em andamento? Protocolo de trinta minutos: detectar, revogar no registro, conter, comunicar e cuidar das vítimas.',
     acao: async (p) => { await p.goto(SITE + '#protocolo'); await prepararPagina(p); await espera(2500); await rolar(p, '.tempo', 'center'); } },
   { id: '11-fim', legenda: 'Confira antes de agir. Entenda antes de assinar. Prove que fechou as portas.',
     fala: 'ScamLina: confira antes de agir, entenda antes de assinar, e prove que fechou as portas.',
@@ -141,7 +141,7 @@ for (const c of CENAS) {
   c.inicio = Date.now() - t0;
   if (c.id === '09-lab' || c.id === '10-protocolo') { await c.acao(pg); c.inicio = Date.now() - t0; await legenda(pg, c.legenda); }
   else { await legenda(pg, c.legenda); }
-  const fim = c.inicio + c.ms + 900;
+  const fim = c.inicio + c.ms + 500;
   if (c.id !== '09-lab' && c.id !== '10-protocolo') await c.acao(pg);
   const falta = fim - (Date.now() - t0); if (falta > 0) await espera(falta);
   console.log(c.id, 'início', (c.inicio / 1000).toFixed(1), 's, fala', (c.ms / 1000).toFixed(1), 's');

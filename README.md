@@ -2,7 +2,7 @@
 
 **Hacklab Glina 2026 · Desafio 10: "Não caia no golpe nem deixe invadir"**
 
-**Site:** https://mateus-candido-do-nascimento.github.io/scamlina/ · **Vídeo pitch:** [`video/scamlina-pitch.mp4`](video/scamlina-pitch.mp4) (3 min, narrado)
+**Site:** https://mateus-candido-do-nascimento.github.io/scamlina/ · **Vídeo pitch:** [`video/scamlina-pitch.mp4`](video/scamlina-pitch.mp4) (2min37s, narrado)
 
 > Isso é mesmo da Glina? Confira em 10 segundos, antes de clicar, pagar ou assinar.
 > E o sistema que escreve na blockchain? Mostramos as portas abertas e provamos, com testes, que fechamos cada uma.
