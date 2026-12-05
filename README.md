@@ -4,7 +4,7 @@
 
 **Hacklab Glina 2026 · Desafio 10: "Não caia no golpe nem deixe invadir"**
 
-**Site:** https://mateus-candido-do-nascimento.github.io/scamlina/ · **Vídeo pitch:** [`video/scamlina-pitch.mp4`](video/scamlina-pitch.mp4) (1min31s, legendado, sem narração)
+**Site:** https://mateus-candido-do-nascimento.github.io/scamlina/ · **Vídeo pitch:** https://youtu.be/Pzu4istcSeE (1min31s, legendado, sem narração; arquivo em [`video/scamlina-pitch.mp4`](video/scamlina-pitch.mp4))
 
 > Isso é mesmo da Glina? Confira em 10 segundos, antes de clicar, pagar ou assinar.
 > Pronto para a era pós-quântica: o registro oficial é assinado com ECDSA + ML-DSA-65 (NIST FIPS 204).

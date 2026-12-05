@@ -27,7 +27,9 @@ Cenário e dados 100% fictícios. Testes só na cópia local do time.
 O código, os testes e os rascunhos dos documentos foram gerados com o Claude (Anthropic), que também executou os testes e produziu os números apresentados. O participante escolheu o desafio, definiu o escopo e deu as direções do projeto (incluindo blockchain local, identidade visual e a parte pós-quântica). O vídeo foi gravado pelo Claude dirigindo o próprio site num navegador, só com legendas. Nenhum dado pessoal real foi usado no cenário.
 
 ## Vídeo pitch
-Arquivo pronto: `video/scamlina-pitch.mp4` (1min31s, 1280×720, legendado, sem narração). Para o formulário, suba no YouTube como "não listado" e cole o link. Regravar: `npm run video`.
+**Link para o formulário:** https://youtu.be/Pzu4istcSeE
+
+Arquivo: `video/scamlina-pitch.mp4` (1min31s, 1280×720, legendado, sem narração). Regravar: `npm run video`.
 
 ### Roteiro (11 cenas)
 - **0:00 · Gancho.** A mensagem do falso assessor chega no celular: "Isso é mesmo da Glina?"
