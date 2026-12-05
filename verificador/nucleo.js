@@ -1,5 +1,5 @@
 /*
- * Lina Confere — núcleo de verificação (roda no navegador e no Node).
+ * ScamLina — núcleo de verificação (roda no navegador e no Node).
  * Hacklab Glina 2026 · Desafio 10 · dados 100% fictícios.
  *
  * Estrutura de resposta inspirada no desenho público de scanners de transação
@@ -7,7 +7,7 @@
  */
 (function (raiz, fabrica) {
   if (typeof module !== 'undefined' && module.exports) module.exports = fabrica();
-  else raiz.LinaConfere = fabrica();
+  else raiz.ScamLina = fabrica();
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 

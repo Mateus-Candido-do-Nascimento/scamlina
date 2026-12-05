@@ -1,4 +1,4 @@
-# Lina Confere
+# ScamLina
 
 **Hacklab Glina 2026 · Desafio 10: "Não caia no golpe nem deixe invadir"**
 
@@ -13,7 +13,7 @@ Golpistas se passam por assessores e pela empresa: perfis falsos, domínios pare
 
 ## A solução, em quatro partes
 
-### 1. Verificador "Lina Confere" (`verificador/`)
+### 1. Verificador "ScamLina" (`verificador/`)
 
 Uma caixa só. A pessoa cola **link, código de comunicado `GLN-XXXX-XXXX`, carteira, telefone, @perfil, a mensagem inteira ou uma transação**, e a Lina responde **OFICIAL / NÃO RECONHECIDO / REVOGADO**, com risco **baixo / atenção / perigo** e os motivos em português.
 

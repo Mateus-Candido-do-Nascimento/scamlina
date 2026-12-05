@@ -1,10 +1,10 @@
 # Textos para colar em "Meu projeto" (hacklabglina.com/times)
 
 ## Nome do projeto
-Lina Confere
+ScamLina
 
 ## Resumo (curto)
-Lina Confere: o investidor cola qualquer coisa que recebeu (link, código do comunicado, carteira, telefone, @perfil, mensagem ou transação) e em 10 segundos sabe se é oficial, conferido contra um registro assinado digitalmente pela empresa. Antes de assinar, a Lina traduz a transação em português: quem ganha permissão, quanto, e como fica o saldo. Do outro lado, um laboratório mostra 7 falhas clássicas no sistema que grava no ledger e prova com testes automatizados que cada uma foi fechada.
+ScamLina: o investidor cola qualquer coisa que recebeu (link, código do comunicado, carteira, telefone, @perfil, mensagem ou transação) e em 10 segundos sabe se é oficial, conferido contra um registro assinado digitalmente pela empresa. Antes de assinar, a Lina traduz a transação em português: quem ganha permissão, quanto, e como fica o saldo. Do outro lado, um laboratório mostra 7 falhas clássicas no sistema que grava no ledger e prova com testes automatizados que cada uma foi fechada.
 
 ## Detalhes do projeto
 **Problema:** golpistas imitam a empresa (domínios parecidos, perfis falsos, falso assessor), e o golpe mais caro em cripto é a permissão assinada sem entender. Ninguém precisa quebrar a blockchain: basta invadir o sistema comum que escreve nela.
