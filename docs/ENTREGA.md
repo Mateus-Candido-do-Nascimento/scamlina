@@ -21,7 +21,7 @@ Lina Confere: o investidor cola qualquer coisa que recebeu (link, código do com
 Cenário e dados 100% fictícios. Testes só na cópia local do time.
 
 ## Uso de IA
-Desenvolvido com apoio do Claude (Anthropic) como assistente de programação para código, testes e rascunho de documentos. O time definiu o escopo, revisou o código, executou todos os testes e conferiu os resultados. Erros encontrados nos testes foram corrigidos e estão documentados no README. Nenhum dado pessoal real foi usado.
+O código, os testes e os rascunhos dos documentos foram gerados com o Claude (Anthropic), que também executou os testes e produziu os números apresentados. O participante escolheu o desafio, definiu o escopo e deu as direções do projeto (incluindo blockchain local e referência visual). Nenhum dado pessoal real foi usado no cenário.
 
 ## Vídeo pitch (roteiro de 3 min, se decidir gravar)
 - **0:00–0:25 · Problema.** "Golpista manda: 'sou seu assessor, mudei de número, faz um Pix'. Como você sabe se é da Glina?"

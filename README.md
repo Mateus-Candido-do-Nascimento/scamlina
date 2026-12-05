@@ -11,7 +11,7 @@ Cenário e dados **100% fictícios**. Nenhum sistema real foi testado. A Lina ex
 
 Golpistas se passam por assessores e pela empresa: perfis falsos, domínios parecidos, PDFs com logo. O golpe mais caro em cripto nem é o link, e sim a **permissão assinada** sem entender. E, do outro lado, ninguém precisa quebrar a blockchain: basta invadir o sistema comum que escreve nela.
 
-## A solução, em três partes
+## A solução, em quatro partes
 
 ### 1. Verificador "Lina Confere" (`verificador/`)
 
@@ -120,6 +120,8 @@ python ferramentas/assinar_registro.py   # cria a chave privada local (fora do G
 
 ## Limitações
 
+- A chave pública é distribuída no mesmo arquivo do registro: o selo detecta alteração do conteúdo, mas não a troca conjunta de conteúdo, chave e assinatura. Em produção, a chave ficaria fixada no app e o hash seria lido direto da rede.
+- Os 36 casos de teste foram escritos pelos mesmos autores das regras: medem consistência, não são validação independente.
 - A blockchain é uma EVM local (py-evm), não uma testnet pública: o retrato da âncora mostrado no site vem de uma execução local. Próximo passo: implantar o mesmo contrato na Sepolia.
 - Heurísticas são regras escritas à mão. Podem errar com golpes novos, e por isso o veredito final vem sempre do **registro assinado**, não da heurística.
 - O decodificador cobre funções padrão (ERC-20, ERC-721, ERC-2612, ERC-4626) com tipos estáticos.
@@ -147,7 +149,7 @@ docs/          PROTOCOLO.md, RELATORIO_LABORATORIO.md, ENTREGA.md
 
 ## Uso de IA
 
-O projeto foi desenvolvido com apoio do **Claude (Anthropic)** como assistente de programação: estrutura do código, heurísticas, testes e rascunho dos documentos. O time definiu o escopo, revisou o código, rodou todos os testes, conferiu os resultados (números deste README vêm das execuções reais) e corrigiu os erros encontrados, como o falso positivo da v1 e o token CSRF perdido no login. Nenhum dado pessoal real foi usado.
+O código, os testes e os rascunhos dos documentos foram gerados com o **Claude (Anthropic)**, que também executou os testes e produziu os números apresentados. O participante escolheu o desafio, definiu o escopo e deu as direções do projeto (incluindo blockchain local e referência visual). Nenhum dado pessoal real foi usado no cenário.
 
 ## Licença
 
