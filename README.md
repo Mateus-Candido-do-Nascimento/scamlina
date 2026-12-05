@@ -18,17 +18,23 @@ Golpistas se passam por assessores e pela empresa: perfis falsos, domínios pare
 
 **E o próximo golpe já tem data para começar.** Em 04/12/2026 a Hyperliquid anunciou que vai propor, no 1º trimestre de 2027, a troca do ECDSA da sua rede por assinatura pós-quântica, depois de alertas de agências de segurança dos EUA ([Cointelegraph Brasil](https://cointelegraph.com.br/news/hyperliquid-post-quantum-technical-proposal-q1-2027)). Todo verificador antigolpe depende de uma assinatura digital, e quase todas usam ECDSA. Quando um computador quântico quebrar a ECDSA (algoritmo de Shor), quem tiver a chave da empresa fabrica comunicados "oficiais" perfeitos, e o verificador passa a confirmar o golpe. **O golpe do futuro é falsificar a assinatura oficial.** O ScamLina foi feito para os dois momentos.
 
-## O site, aba por aba
+## O site
 
-| Aba | O que faz |
-|---|---|
-| **Verificar** | Cola-se link, código `GLN-XXXX-XXXX`, carteira, telefone, @perfil, mensagem ou transação. Resposta OFICIAL / NÃO RECONHECIDO / REVOGADO, com risco e explicação. |
-| **Antes de assinar** | Traduz a transação: função, quem ganha permissão, quanto, e o saldo antes e depois. |
-| **Pós-quântico** | Linha do tempo do momento atual, simulação do ataque quântico e prontidão de cada camada. |
-| **Blockchain** | O contrato Solidity rodando numa EVM no navegador, com blocos, transações, eventos e o console "tente burlar o contrato". |
-| **Testes** | 36 casos com acertos, erros e taxa de falsos positivos, calculados na hora. |
-| **Registro** | O conteúdo oficial, as duas assinaturas, a âncora na blockchain e o botão "simular registro adulterado". |
-| **Protocolo** | 3 passos para o investidor e os primeiros 30 minutos de um golpe. |
+Uma página só, de cima para baixo:
+
+1. **Topo:** "Isso é mesmo da Glina? Confira antes de clicar." e o botão **Verificar agora**.
+2. **Cartão do produto**, com quatro pílulas:
+   - **Verificar:** cola-se link, código , carteira, telefone, @perfil, mensagem ou transação. A resposta é OFICIAL, NÃO RECONHECIDO ou REVOGADO, com risco e explicação.
+   - **Antes de assinar:** traduz a transação: função, quem ganha permissão, quanto, e o saldo antes e depois.
+   - **Pós-quântico:** linha do tempo do momento atual, simulação do ataque quântico e prontidão de cada camada.
+   - **Blockchain:** o contrato Solidity rodando numa EVM no navegador, com blocos, transações, eventos e o console "tente burlar o contrato".
+
+   No alto do cartão ficam os últimos blocos da blockchain de teste (o verde guarda o hash do registro oficial) e o selo do registro verificado.
+3. **Números:** 35/36 acertos, 21/21 golpes, 0 falsos positivos, 33 testes de segurança.
+4. **Como funciona**, em três passos.
+5. **Resultados:** a bateria de 36 casos, com cada caso aberto num clique.
+6. **Golpe em andamento:** os 3 passos do investidor e os primeiros 30 minutos da empresa.
+7. **Registro oficial:** a âncora na blockchain, as duas assinaturas e o botão "simular registro adulterado".
 
 ## A solução, em cinco partes
 
@@ -61,7 +67,7 @@ O ScamLina já faz, no que controla, a migração que a Hyperliquid só vai prop
 ### 3. Blockchain de verdade (`blockchain/` e `web/`)
 
 O contrato Solidity **`CotaGLN`** roda em duas EVMs reais:
-- **No navegador** (aba **Blockchain**): a EVM do ethereumjs executa o mesmo bytecode compilado (solc 0.8.24). A página mostra blocos encadeados pelo hash do pai, transações decodificadas, eventos, o contrato e indicadores, como num Etherscan. O console **"Tente burlar o contrato"** tem: painel invadido emitindo 20.000 cotas, atacante emitindo para si, carteira sem cadastro, reancorar registro antigo e pausa de emergência. As tentativas aparecem como blocos vermelhos, com o erro do contrato (`ValorForaDoLimite`, `SoEmissor`…) explicado em português.
+- **No navegador** (pílula **Blockchain**): a EVM do ethereumjs executa o mesmo bytecode compilado (solc 0.8.24). A página mostra blocos encadeados pelo hash do pai, transações decodificadas, eventos, o contrato e indicadores, como num Etherscan. O console **"Tente burlar o contrato"** tem: painel invadido emitindo 20.000 cotas, atacante emitindo para si, carteira sem cadastro, reancorar registro antigo e pausa de emergência. As tentativas aparecem como blocos vermelhos, com o erro do contrato (`ValorForaDoLimite`, `SoEmissor`…) explicado em português.
 - **No laboratório** (Python, py-evm via eth-tester): o painel Flask grava no contrato.
 
 Regras e testes:
@@ -109,7 +115,7 @@ Protocolo do investidor em 3 passos, roteiro dos **primeiros 30 minutos de um go
 | Testes JS (`npm test`) | 15/15: verificador 9/9 e EVM no navegador 6/6 (limite por emissão, emissor falso, KYC, limite diário, pausa, versão antiga, encadeamento) |
 | Testes do laboratório + blockchain (`pytest`) | 33/33 (cada ataque funciona no vulnerável e falha no seguro; o contrato barra o que o painel deixou passar) |
 | Sobrecarga real, 1.500 req / 40 threads | seguro: 100 atendidas, 1.400 barradas (429), `/saude` OK · vulnerável: 1.500 atendidas, todas chegando ao banco |
-| Celular (390 px) | As 7 abas sem nada vazando para fora da tela; menu em uma linha com rolagem e tabelas em cartões (`web/checar-celular.mjs`) |
+| Celular (390 px) | As 4 ferramentas e as seções sem nada vazando para fora da tela; pílulas com rolagem e tabelas em cartões (`web/checar-celular.mjs`) |
 
 ## Como rodar
 

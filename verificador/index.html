@@ -168,6 +168,51 @@ h2{font-size:28px}
 .pisca{animation:pisca .45s cubic-bezier(.2,.8,.2,1)}@keyframes pisca{from{opacity:.35;transform:translateY(10px)}}@media(prefers-reduced-motion:reduce){.pisca{animation:none}}
 .titulo-r{font:700 21px/1.25 "Exo 2",Inter,sans-serif;margin:4px 0 6px}
 @media(max-width:600px){.faixa .aovivo .dsk{display:none}.faixa .in{padding-block:6px;gap:6px}.selo{width:100%}.veredito{gap:12px;padding:16px}.veredito i{width:44px;height:44px;font-size:24px}.veredito .risco{display:none}.chip{min-height:40px}button.pri.grande{width:100%}.topo-v .tag{font-size:16px}}
+/* landing: hero central, cartão-produto com pílulas, seções de prova */
+main{max-width:none}
+.topbar .in{max-width:1240px;margin:auto;flex-wrap:nowrap}
+.topbar nav{margin-left:auto;flex-wrap:nowrap}.topbar nav a{white-space:nowrap}
+a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:99px;font-weight:700;font-size:16px;text-decoration:none;white-space:nowrap}
+a.btn.pri{background:#cfaf85;color:#241f1b}a.btn.pri:hover{background:#e0c39a}
+a.btn.sec{color:var(--ink);border:1px solid var(--linha);background:var(--card)}a.btn.sec:hover{border-color:var(--bronze)}
+a.btn.cta{min-height:42px;padding:0 20px;font-size:15px}
+nav a[aria-current]{box-shadow:none;color:var(--ink)}
+.hero2{text-align:center;max-width:980px;margin:auto;padding:clamp(40px,7vw,84px) 16px 0}
+.hero2 .pq{margin:0 0 22px;background:var(--card);border:1px solid var(--linha);color:var(--ink)}
+.hero2 h1{font-size:clamp(38px,6.6vw,78px);line-height:1.02;letter-spacing:-.02em}
+.hero2 h1 span{background:linear-gradient(90deg,#cfaf85,#e6a399);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero2 .sub{color:var(--muted);font-size:clamp(16px,1.6vw,19px);max-width:58ch;margin:20px auto 28px}
+.acoes{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.abas{display:inline-flex;gap:4px;padding:5px;border-radius:14px;background:var(--card);border:1px solid var(--linha);margin:40px auto 0;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.abas::-webkit-scrollbar{display:none}
+.abas a{flex:none;padding:9px 16px;border-radius:10px;color:var(--muted);text-decoration:none;font-weight:600;font-size:14.5px;min-height:40px;display:flex;align-items:center}
+.abas a:hover{color:var(--ink)}
+.abas a[aria-current]{border-radius:10px;background:var(--card2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--linha)}
+.palco{width:min(1240px,100% - 2*max(3vw,12px));margin:18px auto 0;padding:clamp(8px,2.4vw,32px);border-radius:30px;scroll-margin-top:70px;
+ background:radial-gradient(110% 90% at 15% 0%,#5e4836 0%,#0000 55%),radial-gradient(90% 80% at 95% 100%,#5e3a34 0%,#0000 60%),#2b2420;border:1px solid var(--linha)}
+.janela{background:var(--bg);border:1px solid var(--linha);border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.45);overflow:hidden}
+.janela-corpo{padding:clamp(16px,2.6vw,30px)}
+.janela-topo{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--linha)}
+.pontos{display:flex;gap:6px;flex:none}.pontos i{width:11px;height:11px;border-radius:50%;background:#4a4238}
+.janela-topo .cadeia{flex:1 1 0;max-width:none;margin:0;padding:6px 2px;overflow:hidden;justify-content:flex-end;-webkit-mask:linear-gradient(90deg,#0000,#000 48px);mask:linear-gradient(90deg,#0000,#000 48px)}
+.janela-topo .elo{flex:0 0 14px;height:2px;margin:0;background:#6b5c49;border-radius:2px}
+.janela-topo .aovivo{flex:none}
+.numeros{width:min(1100px,100% - 32px);margin:36px auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;text-align:center}
+.numeros div{padding:8px}
+.numeros b{display:block;font:700 clamp(30px,3.6vw,44px)/1.1 "Exo 2",Inter,sans-serif;background:linear-gradient(90deg,#cfaf85,#e6a399);-webkit-background-clip:text;background-clip:text;color:transparent}
+.numeros span{color:var(--muted);font-size:14px}
+.secao{max-width:1240px;margin:0 auto;padding:clamp(56px,8vw,100px) max(5vw,16px) 0;scroll-margin-top:60px}
+.cab{text-align:center;max-width:760px;margin:0 auto 30px}
+.cab h2{font-size:clamp(28px,3.6vw,42px);line-height:1.12;margin:0 0 12px}
+.cab p:not(.sobre){color:var(--muted);margin:0;font-size:17px}
+.passos3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.passos3 .cartao{box-shadow:none}.passos3 h3{margin:14px 0 6px;font-size:20px}.passos3 p{margin:0;color:var(--muted)}
+.passos3 .n{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--bronze);color:#241f1b;font:700 18px "Exo 2",Inter,sans-serif}
+details.mais{margin-top:8px}details.mais summary{cursor:pointer;font-weight:700;color:var(--bronze);padding:10px 0;min-height:44px}
+footer{margin-top:clamp(56px,8vw,100px);border-top:1px solid var(--linha);max-width:none;padding-inline:max(5vw,16px)}
+@media(max-width:1020px){.topbar .cta{display:none}}
+@media(max-width:860px){.numeros{grid-template-columns:repeat(2,minmax(0,1fr))}.passos3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.topbar .in{flex-wrap:wrap}.topbar nav{margin-left:0}.janela-topo .aovivo .dsk{display:none}.janela-topo{padding:8px 10px;gap:6px}.pontos{display:none}.palco{border-radius:20px}.janela{border-radius:14px}.hero2 .pq{font-size:12.5px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -175,41 +220,45 @@ h2{font-size:28px}
 <header class="topbar"><div class="in">
   <a class="marca" href="#verificar" aria-label="ScamLina, início"><svg class="logo-h" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="28 40 720 280"><defs><clipPath id="tbdentro"><circle cx="560" cy="160" r="96"/></clipPath><linearGradient id="tbaro" gradientUnits="userSpaceOnUse" x1="456" y1="56" x2="664" y2="264"><stop offset="0" stop-color="#b8956a"/><stop offset="1" stop-color="#be9983"/></linearGradient><linearGradient id="tbm" gradientUnits="userSpaceOnUse" x1="508" y1="80" x2="612" y2="240"><stop offset="0" stop-color="#c0675b"/><stop offset="1" stop-color="#9e5047"/></linearGradient><radialGradient id="tbvidro" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#fffdf9"/><stop offset="1" stop-color="#ece6dc"/></radialGradient><filter id="tbbrilho" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g fill="none" stroke="currentColor" stroke-width="28" stroke-linejoin="round" stroke-linecap="round"> <path d="M128 98 C120 82 104 80 86 80 C62 80 46 94 46 118 C46 142 64 150 88 158 C114 166 132 176 132 202 C132 226 114 240 88 240 C66 240 50 232 42 214"/> <path transform="translate(18 0)" d="M300 112 A80 80 0 1 0 300 208"/> <path transform="translate(20 0)" d="M322 240 L381 80 L440 240 M344 184 H418"/></g><g transform="translate(24 0)"><g transform="rotate(-24 560 160)"><path d="M416 160 A144 46.08 0 0 1 704 160" fill="none" stroke="url(#tbaro)" stroke-width="5" stroke-linecap="round" stroke-opacity="0.4"/></g><path d="M638 238 L694 294" stroke="url(#tbaro)" stroke-width="32" stroke-linecap="round"/><circle cx="560" cy="160" r="104" fill="url(#tbvidro)"/><g clip-path="url(#tbdentro)"> <g fill="#a0805a" fill-opacity="0.55"><circle cx="456" cy="56" r="2.6"/><circle cx="474" cy="56" r="2.6"/><circle cx="492" cy="56" r="2.6"/><circle cx="510" cy="56" r="2.6"/><circle cx="528" cy="56" r="2.6"/><circle cx="546" cy="56" r="2.6"/><circle cx="564" cy="56" r="2.6"/><circle cx="582" cy="56" r="2.6"/><circle cx="600" cy="56" r="2.6"/><circle cx="618" cy="56" r="2.6"/><circle cx="636" cy="56" r="2.6"/><circle cx="654" cy="56" r="2.6"/><circle cx="465" cy="74" r="2.6"/><circle cx="483" cy="74" r="2.6"/><circle cx="501" cy="74" r="2.6"/><circle cx="519" cy="74" r="2.6"/><circle cx="537" cy="74" r="2.6"/><circle cx="555" cy="74" r="2.6"/><circle cx="573" cy="74" r="2.6"/><circle cx="591" cy="74" r="2.6"/><circle cx="609" cy="74" r="2.6"/><circle cx="627" cy="74" r="2.6"/><circle cx="645" cy="74" r="2.6"/><circle cx="663" cy="74" r="2.6"/><circle cx="456" cy="92" r="2.6"/><circle cx="474" cy="92" r="2.6"/><circle cx="492" cy="92" r="2.6"/><circle cx="510" cy="92" r="2.6"/><circle cx="528" cy="92" r="2.6"/><circle cx="546" cy="92" r="2.6"/><circle cx="564" cy="92" r="2.6"/><circle cx="582" cy="92" r="2.6"/><circle cx="600" cy="92" r="2.6"/><circle cx="618" cy="92" r="2.6"/><circle cx="636" cy="92" r="2.6"/><circle cx="654" cy="92" r="2.6"/><circle cx="465" cy="110" r="2.6"/><circle cx="483" cy="110" r="2.6"/><circle cx="501" cy="110" r="2.6"/><circle cx="519" cy="110" r="2.6"/><circle cx="537" cy="110" r="2.6"/><circle cx="555" cy="110" r="2.6"/><circle cx="573" cy="110" r="2.6"/><circle cx="591" cy="110" r="2.6"/><circle cx="609" cy="110" r="2.6"/><circle cx="627" cy="110" r="2.6"/><circle cx="645" cy="110" r="2.6"/><circle cx="663" cy="110" r="2.6"/><circle cx="456" cy="128" r="2.6"/><circle cx="474" cy="128" r="2.6"/><circle cx="492" cy="128" r="2.6"/><circle cx="510" cy="128" r="2.6"/><circle cx="528" cy="128" r="2.6"/><circle cx="546" cy="128" r="2.6"/><circle cx="564" cy="128" r="2.6"/><circle cx="582" cy="128" r="2.6"/><circle cx="600" cy="128" r="2.6"/><circle cx="618" cy="128" r="2.6"/><circle cx="636" cy="128" r="2.6"/><circle cx="654" cy="128" r="2.6"/><circle cx="465" cy="146" r="2.6"/><circle cx="483" cy="146" r="2.6"/><circle cx="501" cy="146" r="2.6"/><circle cx="519" cy="146" r="2.6"/><circle cx="537" cy="146" r="2.6"/><circle cx="555" cy="146" r="2.6"/><circle cx="573" cy="146" r="2.6"/><circle cx="591" cy="146" r="2.6"/><circle cx="609" cy="146" r="2.6"/><circle cx="627" cy="146" r="2.6"/><circle cx="645" cy="146" r="2.6"/><circle cx="663" cy="146" r="2.6"/><circle cx="456" cy="164" r="2.6"/><circle cx="474" cy="164" r="2.6"/><circle cx="492" cy="164" r="2.6"/><circle cx="510" cy="164" r="2.6"/><circle cx="528" cy="164" r="2.6"/><circle cx="546" cy="164" r="2.6"/><circle cx="564" cy="164" r="2.6"/><circle cx="582" cy="164" r="2.6"/><circle cx="600" cy="164" r="2.6"/><circle cx="618" cy="164" r="2.6"/><circle cx="636" cy="164" r="2.6"/><circle cx="654" cy="164" r="2.6"/><circle cx="465" cy="182" r="2.6"/><circle cx="483" cy="182" r="2.6"/><circle cx="501" cy="182" r="2.6"/><circle cx="519" cy="182" r="2.6"/><circle cx="537" cy="182" r="2.6"/><circle cx="555" cy="182" r="2.6"/><circle cx="573" cy="182" r="2.6"/><circle cx="591" cy="182" r="2.6"/><circle cx="609" cy="182" r="2.6"/><circle cx="627" cy="182" r="2.6"/><circle cx="645" cy="182" r="2.6"/><circle cx="663" cy="182" r="2.6"/><circle cx="456" cy="200" r="2.6"/><circle cx="474" cy="200" r="2.6"/><circle cx="492" cy="200" r="2.6"/><circle cx="510" cy="200" r="2.6"/><circle cx="528" cy="200" r="2.6"/><circle cx="546" cy="200" r="2.6"/><circle cx="564" cy="200" r="2.6"/><circle cx="582" cy="200" r="2.6"/><circle cx="600" cy="200" r="2.6"/><circle cx="618" cy="200" r="2.6"/><circle cx="636" cy="200" r="2.6"/><circle cx="654" cy="200" r="2.6"/><circle cx="465" cy="218" r="2.6"/><circle cx="483" cy="218" r="2.6"/><circle cx="501" cy="218" r="2.6"/><circle cx="519" cy="218" r="2.6"/><circle cx="537" cy="218" r="2.6"/><circle cx="555" cy="218" r="2.6"/><circle cx="573" cy="218" r="2.6"/><circle cx="591" cy="218" r="2.6"/><circle cx="609" cy="218" r="2.6"/><circle cx="627" cy="218" r="2.6"/><circle cx="645" cy="218" r="2.6"/><circle cx="663" cy="218" r="2.6"/><circle cx="456" cy="236" r="2.6"/><circle cx="474" cy="236" r="2.6"/><circle cx="492" cy="236" r="2.6"/><circle cx="510" cy="236" r="2.6"/><circle cx="528" cy="236" r="2.6"/><circle cx="546" cy="236" r="2.6"/><circle cx="564" cy="236" r="2.6"/><circle cx="582" cy="236" r="2.6"/><circle cx="600" cy="236" r="2.6"/><circle cx="618" cy="236" r="2.6"/><circle cx="636" cy="236" r="2.6"/><circle cx="654" cy="236" r="2.6"/><circle cx="465" cy="254" r="2.6"/><circle cx="483" cy="254" r="2.6"/><circle cx="501" cy="254" r="2.6"/><circle cx="519" cy="254" r="2.6"/><circle cx="537" cy="254" r="2.6"/><circle cx="555" cy="254" r="2.6"/><circle cx="573" cy="254" r="2.6"/><circle cx="591" cy="254" r="2.6"/><circle cx="609" cy="254" r="2.6"/><circle cx="627" cy="254" r="2.6"/><circle cx="645" cy="254" r="2.6"/><circle cx="663" cy="254" r="2.6"/></g> <g transform="translate(560 160) scale(1.14) translate(-560 -160)" fill="none" stroke-linejoin="round" stroke-linecap="round">  <path d="M508 240 V80 L612 240 V80" stroke="#241f1b1c" stroke-width="22"/>  <path d="M508 240 V80 L560 176 L612 80 V240" stroke="#c0675b" stroke-width="30" stroke-opacity=".35" filter="url(#tbbrilho)"/>  <path d="M508 240 V80 L560 176 L612 80 V240" stroke="url(#tbm)" stroke-width="22"/> </g></g><circle cx="560" cy="160" r="104" fill="none" stroke="url(#tbaro)" stroke-width="14"/><path d="M490 120 A80 80 0 0 1 528 88" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="6" stroke-linecap="round"/><g transform="rotate(-24 560 160)"><path d="M416 160 A144 46.08 0 0 0 704 160" fill="none" stroke="url(#tbaro)" stroke-width="5" stroke-linecap="round" stroke-opacity="0.95"/><circle cx="649.28" cy="195.9424" r="10" fill="#be9983" filter="url(#tbbrilho)"/><circle cx="649.28" cy="195.9424" r="4" fill="#fff"/></g></g></svg></a>
   <nav aria-label="Seções">
-    <a href="#verificar">Verificar</a>
-    <a href="#assinar">Antes de assinar</a>
+    <a href="#como">Como funciona</a>
     <a href="#quantico">Pós-quântico</a>
-    <a href="#explorador">Blockchain</a>
-    <a href="#testes">Testes</a>
-    <a href="#registro">Registro</a>
-    <a href="#protocolo">Protocolo</a>
+    <a href="#resultados">Resultados</a>
+    <a href="#protocolo">Golpe em andamento</a>
   </nav>
+  <a class="btn pri cta" href="#verificar">Verificar agora</a>
 </div></header>
-<div class="faixa"><div class="in">
+
+<main>
+<section class="hero2" aria-label="Apresentação">
+  <a class="pq" href="#quantico"><i aria-hidden="true"></i>Pronto para a era pós-quântica · ML-DSA-65 (NIST FIPS 204)</a>
+  <h1>Isso é mesmo da Glina?<br><span>Confira antes de clicar.</span></h1>
+  <p class="sub">Cole o link, código, carteira, mensagem ou transação que você recebeu. Em 10 segundos o ScamLina confere no registro oficial assinado pela empresa e explica em português.</p>
+  <div class="acoes"><a class="btn pri" href="#verificar">Verificar agora</a><a class="btn sec" href="#como">Como funciona</a></div>
+  <nav class="abas" aria-label="Ferramentas">
+    <a href="#verificar">Verificar</a><a href="#assinar">Antes de assinar</a><a href="#quantico">Pós-quântico</a><a href="#explorador">Blockchain</a>
+  </nav>
+</section>
+
+<div class="palco" id="ferramenta"><div class="janela">
+  <div class="janela-topo">
+    <span class="pontos" aria-hidden="true"><i></i><i></i><i></i></span>
   <span class="aovivo" title="Uma blockchain de teste roda no seu navegador. Cada quadrado é um bloco; o verde guarda o hash do registro oficial; vermelho é uma transação recusada pelo contrato."><span>Blockchain de teste<span class="dsk"> · cada quadrado é um bloco</span></span></span>
   <div class="cadeia" id="cadeia" aria-label="Últimos blocos da rede de teste (clique para abrir no explorador)"></div>
   <div class="selo" id="selo" role="status"><span>Conferindo a assinatura do registro oficial…</span></div>
-</div></div>
-
-<main class="band">
+  </div>
+  <div class="janela-corpo">
   <section id="v-verificar">
-    <div class="topo-v">
-      <p class="sobre">Verifique antes de investir</p>
-      <h1>Isso é mesmo da Glina?</h1>
-      <p class="tag">Cole um link, código, carteira, mensagem ou transação. Em 10 segundos você sabe se é oficial, antes de clicar, pagar ou assinar.</p>
-    </div>
     <div class="grade">
       <div class="entrada">
         <label for="entrada" class="rot">Cole aqui o que você recebeu</label>
         <textarea id="entrada" placeholder="Ex.: https://app.glina.tech  ·  GLN-7K3F-92QA  ·  0x1f9e…2c0d  ·  “Oi, sou seu assessor, mudei de número…”"></textarea>
         <button class="pri grande" id="conferir">Conferir agora</button>
         <div class="chips" id="exemplos" aria-label="Exemplos"></div>
-        <a class="pq" href="#quantico"><i aria-hidden="true"></i>Pronto para a era pós-quântica · ML-DSA-65 (NIST FIPS 204)</a>
         <p class="nota">Cenário e dados fictícios (Hacklab Glina 2026). Nada sai do seu navegador: a conferência é feita aqui, contra um registro assinado digitalmente pela empresa.</p>
       </div>
       <div class="cartao" id="resultado" aria-live="polite"><p class="vazio"><b>Cole algo ao lado e clique em Conferir agora</b>, ou toque num exemplo.<br>O veredito aparece aqui: OFICIAL, NÃO RECONHECIDO ou REVOGADO, com os motivos e a explicação em português.</p></div>
     </div>
   </section>
-
   <section id="v-assinar" hidden>
     <h2>Antes de assinar: o que essa transação faz?</h2>
     <p class="lead">A carteira mostra números e códigos. A ScamLina traduz: qual função, para quem, quanto, quem ganha permissão, e como fica o seu saldo depois. Escolha um exemplo ou cole uma transação em JSON (<code>{"para":"0x…","dados":"0x…","valor":"0"}</code>).</p>
@@ -225,15 +274,88 @@ h2{font-size:28px}
       <div class="cartao" id="txres" aria-live="polite"></div>
     </div>
   </section>
-
-  <section id="v-testes" hidden>
-    <h2>Acertos, erros e falsos positivos</h2>
-    <p class="lead">Rodamos as heurísticas contra casos legítimos e golpes conhecidos. A resposta certa de cada caso foi definida antes. Falso positivo = algo legítimo marcado como perigo (o tipo de erro que faz a pessoa parar de confiar no alerta).</p>
-    <div class="metricas" id="metricas"></div>
-    <div class="scroll"><table class="stack" id="tabcasos"><thead><tr><th>Grupo</th><th>Caso</th><th>Golpe?</th><th>Esperado</th><th>Obtido</th><th>Resultado</th></tr></thead><tbody></tbody></table></div>
+  <section id="v-quantico" hidden>
+    <div class="exp-topo"><h2 style="margin:0">O golpe do futuro é falsificar a assinatura oficial</h2><span class="aovivo">pronto para a era pós-quântica</span></div>
+    <p class="lead">Todo verificador antigolpe depende de uma assinatura digital, e quase todas usam ECDSA, que um computador quântico grande quebra com o algoritmo de Shor. Quem quebrar a chave da empresa emite comunicados "oficiais" perfeitos, e o verificador passa a confirmar o golpe. Por isso o ScamLina já assina o registro oficial também com <b>ML-DSA-65</b>, o padrão pós-quântico do NIST (FIPS 204), e só aceita o registro se as duas assinaturas conferirem.</p>
+    <div class="grade q1">
+      <div class="cartao">
+        <h3 style="margin-top:0">O momento atual</h3>
+        <dl class="tempo">
+          <dt>2022</dt><dd>A NSA publica o CNSA 2.0: os sistemas de segurança nacional dos EUA devem migrar para algoritmos pós-quânticos até 2035.</dd>
+          <dt>ago/2024</dt><dd>O NIST publica os primeiros padrões pós-quânticos: FIPS 203 (ML-KEM), FIPS 204 (ML-DSA) e FIPS 205 (SLH-DSA).</dd>
+          <dt>04/12/2026</dt><dd>A Hyperliquid anuncia uma proposta técnica, esperada para o 1º trimestre de 2027, para trocar o ECDSA secp256k1 da sua rede, depois de alertas de agências de segurança dos EUA. Polygon e BNB Chain também aceleram a transição (Cointelegraph Brasil).</dd>
+          <dt>hoje</dt><dd><b>O ScamLina já confere o registro oficial com assinatura híbrida</b>, ECDSA + ML-DSA-65, dentro do seu navegador.</dd>
+        </dl>
+      </div>
+      <div class="cartao">
+        <h3 style="margin-top:0">Simule o ataque quântico</h3>
+        <p style="margin-top:0">Suponha que um computador quântico quebrou a chave ECDSA da Glina. O golpista publica um registro falso em que a carteira de liquidação oficial é a dele, com uma ECDSA forjada válida.</p>
+        <div class="chips"><button class="pri" id="qsim">Simular: ECDSA quebrada</button><button id="qreset">Voltar ao normal</button></div>
+        <div id="qres" aria-live="polite"><p class="vazio">O resultado aparece aqui.</p></div>
+      </div>
+    </div>
+    <div class="cartao" id="prontidao" style="margin-top:22px">
+      <h3 style="margin-top:0">Prontidão de cada camada</h3>
+      
+      <div class="qv" id="qv"></div>
+      <h3>Carteiras com chave pública exposta</h3>
+      <p class="nota" style="margin-top:-6px">Quem já assinou uma transação publicou a chave pública na cadeia: é o alvo de um futuro ataque quântico. Carteira que só recebeu ainda esconde a chave atrás do hash do endereço. Quando a rede adotar assinatura pós-quântica, é hora de migrar o saldo das carteiras expostas.</p>
+      <table class="stack" id="tabexpostas"><thead><tr><th>Carteira</th><th>Endereço</th><th class="n">Txs assinadas</th><th>Chave pública</th></tr></thead><tbody></tbody></table>
+    </div>
   </section>
+  <section id="v-explorador" hidden>
+    <div class="exp-topo"><h2 style="margin:0">Explorador da rede CotaGLN</h2><span class="aovivo" id="evmstatus">iniciando a EVM…</span></div>
+    <p class="lead">Uma EVM de verdade (ethereumjs) roda dentro do seu navegador, executando o bytecode compilado do contrato <code>CotaGLN.sol</code> (solc 0.8.24). Cada clique vira uma transação, cada transação vira um bloco encadeado pelo hash do anterior. Tente burlar as regras: é o contrato que recusa, mesmo que o painel tenha sido invadido.</p>
+    <div class="metricas exp" id="kpis"></div>
+    <div class="cartao" style="margin-bottom:18px">
+      <h3 style="margin:0">Tente burlar o contrato</h3>
+      <div class="ataques" id="ataques">
+        <button class="ok" data-a="legit">Emitir 12,5 cotas para Ana<small>emissor oficial, investidora com cadastro</small></button>
+        <button class="mau" data-a="limite">Painel invadido: emitir 20.000 cotas<small>acima do limite por emissão</small></button>
+        <button class="mau" data-a="atacante">Atacante emite para si mesmo<small>carteira que não é a do emissor</small></button>
+        <button class="mau" data-a="kyc">Emitir para carteira sem cadastro<small>investidor não verificado (KYC)</small></button>
+        <button class="mau" data-a="versao">Reancorar registro antigo<small>volta para a versão 2, já substituída</small></button>
+        <button class="adm" data-a="pausa">Pausar / retomar o contrato<small>resposta a incidente (só o conselho)</small></button>
+      </div>
+      <div id="txresultado" aria-live="polite"><p class="vazio">O recibo da transação aparece aqui.</p></div>
+    </div>
+    <div class="grade">
+      <div><h3>Últimos blocos</h3><div class="scroll"><table class="stack" id="tabblocos"><thead><tr><th>Bloco</th><th>Hash</th><th>Pai</th><th class="n">Txs</th><th class="n">Gas</th></tr></thead><tbody></tbody></table></div></div>
+      <div class="cartao"><h3 style="margin-top:0">Contrato</h3><dl class="kv" id="contrato"></dl></div>
+    </div>
+    <h3>Transações</h3>
+    <div class="scroll"><table class="stack" id="tabtxs"><thead><tr><th>Tx</th><th>Bloco</th><th>De</th><th>Função</th><th>Argumentos</th><th>Status</th><th>Eventos / erro</th></tr></thead><tbody></tbody></table></div>
+    <p class="nota" style="margin-top:18px">Prontidão pós-quântica e carteiras com chave exposta: veja <a href="#quantico">Pós-quântico</a>.</p>
+  </section>
+  </div>
+</div></div>
 
-  <section id="v-protocolo" hidden>
+<div class="numeros" aria-label="Resultados em números">
+  <div><b>35/36</b><span>acertos na bateria de testes</span></div>
+  <div><b>21/21</b><span>golpes detectados</span></div>
+  <div><b>0</b><span>falsos positivos em 15 casos legítimos</span></div>
+  <div><b>33</b><span>testes de segurança no laboratório</span></div>
+</div>
+
+<section class="secao" id="como">
+  <div class="cab"><p class="sobre">Como funciona</p><h2>Três passos, e a resposta vem da própria empresa</h2>
+  <p>Nada de lista de terceiros: a Glina publica o que é oficial e assina. O ScamLina confere essa assinatura no seu navegador antes de responder.</p></div>
+  <div class="passos3">
+    <div class="cartao"><span class="n">1</span><h3>Cole o que recebeu</h3><p>Link, código <code>GLN-XXXX-XXXX</code>, carteira, telefone, @perfil, a mensagem inteira ou uma transação. O tipo é descoberto sozinho.</p></div>
+    <div class="cartao"><span class="n">2</span><h3>Conferimos no registro assinado</h3><p>O registro oficial tem duas assinaturas, ECDSA e ML-DSA-65 (pós-quântica), e o hash gravado na blockchain. Se alguém adulterar, nada é respondido.</p></div>
+    <div class="cartao"><span class="n">3</span><h3>Veredito em português</h3><p>OFICIAL, NÃO RECONHECIDO ou REVOGADO, com os motivos. Antes de assinar uma transação, você vê quem ganha permissão e quanto.</p></div>
+  </div>
+</section>
+
+<section class="secao" id="resultados">
+  <div class="cab"><p class="sobre">Resultados</p><h2>Acertos, erros e falsos positivos</h2>
+    <p>Rodamos as heurísticas contra casos legítimos e golpes conhecidos. A resposta certa de cada caso foi definida antes. Falso positivo = algo legítimo marcado como perigo (o tipo de erro que faz a pessoa parar de confiar no alerta).</p></div>
+    <div class="metricas" id="metricas"></div>
+    <details class="mais"><summary>Ver os 36 casos, um por um</summary><div class="scroll"><table class="stack" id="tabcasos"><thead><tr><th>Grupo</th><th>Caso</th><th>Golpe?</th><th>Esperado</th><th>Obtido</th><th>Resultado</th></tr></thead><tbody></tbody></table></div></details>
+</section>
+
+<section class="secao" id="protocolo">
+  <div class="cab"><p class="sobre">Golpe em andamento</p><h2>O que o investidor faz, e o que a empresa faz nos primeiros 30 minutos</h2></div>
     <div class="grade">
       <div>
         <h2>Protocolo do investidor: 3 passos</h2>
@@ -257,73 +379,18 @@ h2{font-size:28px}
         <p class="nota">Versão completa com responsáveis e modelos de mensagem em docs/PROTOCOLO.md no repositório.</p>
       </div>
     </div>
-  </section>
+</section>
 
-  <section id="v-explorador" hidden>
-    <div class="exp-topo"><h2 style="margin:0">Explorador da rede CotaGLN</h2><span class="aovivo" id="evmstatus">iniciando a EVM…</span></div>
-    <p class="lead">Uma EVM de verdade (ethereumjs) roda dentro do seu navegador, executando o bytecode compilado do contrato <code>CotaGLN.sol</code> (solc 0.8.24). Cada clique vira uma transação, cada transação vira um bloco encadeado pelo hash do anterior. Tente burlar as regras: é o contrato que recusa, mesmo que o painel tenha sido invadido.</p>
-    <div class="metricas exp" id="kpis"></div>
-    <div class="cartao" style="margin-bottom:18px">
-      <h3 style="margin:0">Tente burlar o contrato</h3>
-      <div class="ataques" id="ataques">
-        <button class="ok" data-a="legit">Emitir 12,5 cotas para Ana<small>emissor oficial, investidora com cadastro</small></button>
-        <button class="mau" data-a="limite">Painel invadido: emitir 20.000 cotas<small>acima do limite por emissão</small></button>
-        <button class="mau" data-a="atacante">Atacante emite para si mesmo<small>carteira que não é a do emissor</small></button>
-        <button class="mau" data-a="kyc">Emitir para carteira sem cadastro<small>investidor não verificado (KYC)</small></button>
-        <button class="mau" data-a="versao">Reancorar registro antigo<small>volta para a versão 2, já substituída</small></button>
-        <button class="adm" data-a="pausa">Pausar / retomar o contrato<small>resposta a incidente (só o conselho)</small></button>
-      </div>
-      <div id="txresultado" aria-live="polite"><p class="vazio">O recibo da transação aparece aqui.</p></div>
-    </div>
-    <div class="grade">
-      <div><h3>Últimos blocos</h3><div class="scroll"><table class="stack" id="tabblocos"><thead><tr><th>Bloco</th><th>Hash</th><th>Pai</th><th class="n">Txs</th><th class="n">Gas</th></tr></thead><tbody></tbody></table></div></div>
-      <div class="cartao"><h3 style="margin-top:0">Contrato</h3><dl class="kv" id="contrato"></dl></div>
-    </div>
-    <h3>Transações</h3>
-    <div class="scroll"><table class="stack" id="tabtxs"><thead><tr><th>Tx</th><th>Bloco</th><th>De</th><th>Função</th><th>Argumentos</th><th>Status</th><th>Eventos / erro</th></tr></thead><tbody></tbody></table></div>
-    <p class="nota" style="margin-top:18px">Prontidão pós-quântica e carteiras com chave exposta: veja a aba <a href="#quantico">Pós-quântico</a>.</p>
-  </section>
-
-  <section id="v-quantico" hidden>
-    <div class="exp-topo"><h2 style="margin:0">O golpe do futuro é falsificar a assinatura oficial</h2><span class="aovivo">pronto para a era pós-quântica</span></div>
-    <p class="lead">Todo verificador antigolpe depende de uma assinatura digital, e quase todas usam ECDSA, que um computador quântico grande quebra com o algoritmo de Shor. Quem quebrar a chave da empresa emite comunicados "oficiais" perfeitos, e o verificador passa a confirmar o golpe. Por isso o ScamLina já assina o registro oficial também com <b>ML-DSA-65</b>, o padrão pós-quântico do NIST (FIPS 204), e só aceita o registro se as duas assinaturas conferirem.</p>
-    <div class="grade q1">
-      <div class="cartao">
-        <h3 style="margin-top:0">O momento atual</h3>
-        <dl class="tempo">
-          <dt>2022</dt><dd>A NSA publica o CNSA 2.0: os sistemas de segurança nacional dos EUA devem migrar para algoritmos pós-quânticos até 2035.</dd>
-          <dt>ago/2024</dt><dd>O NIST publica os primeiros padrões pós-quânticos: FIPS 203 (ML-KEM), FIPS 204 (ML-DSA) e FIPS 205 (SLH-DSA).</dd>
-          <dt>04/12/2026</dt><dd>A Hyperliquid anuncia uma proposta técnica, esperada para o 1º trimestre de 2027, para trocar o ECDSA secp256k1 da sua rede, depois de alertas de agências de segurança dos EUA. Polygon e BNB Chain também aceleram a transição (Cointelegraph Brasil).</dd>
-          <dt>hoje</dt><dd><b>O ScamLina já confere o registro oficial com assinatura híbrida</b>, ECDSA + ML-DSA-65, dentro do seu navegador.</dd>
-        </dl>
-      </div>
-      <div class="cartao">
-        <h3 style="margin-top:0">Simule o ataque quântico</h3>
-        <p style="margin-top:0">Suponha que um computador quântico quebrou a chave ECDSA da Glina. O golpista publica um registro falso em que a carteira de liquidação oficial é a dele, com uma ECDSA forjada válida.</p>
-        <div class="chips"><button class="pri" id="qsim">Simular: ECDSA quebrada</button><button id="qreset">Voltar ao normal</button></div>
-        <div id="qres" aria-live="polite"><p class="vazio">O resultado aparece aqui.</p></div>
-      </div>
-    </div>
-    <div class="cartao" id="quantico" style="margin-top:22px">
-      <h3 style="margin-top:0">Prontidão de cada camada</h3>
-      
-      <div class="qv" id="qv"></div>
-      <h3>Carteiras com chave pública exposta</h3>
-      <p class="nota" style="margin-top:-6px">Quem já assinou uma transação publicou a chave pública na cadeia: é o alvo de um futuro ataque quântico. Carteira que só recebeu ainda esconde a chave atrás do hash do endereço. Quando a rede adotar assinatura pós-quântica, é hora de migrar o saldo das carteiras expostas.</p>
-      <table class="stack" id="tabexpostas"><thead><tr><th>Carteira</th><th>Endereço</th><th class="n">Txs assinadas</th><th>Chave pública</th></tr></thead><tbody></tbody></table>
-    </div>
-  </section>
-
-  <section id="v-registro" hidden>
-    <h2>O registro oficial, assinado</h2>
-    <p class="lead">A Glina publica a lista do que é oficial (domínios, telefones, perfis, carteiras, comunicados e itens revogados) e assina com uma chave privada que fica fora do código. O registro é assinado duas vezes: ECDSA P-256 (clássica, conferida com Web Crypto) e ML-DSA-65 (pós-quântica, FIPS 204). O verificador só responde se as duas conferirem e se o hash bater com o ancorado na blockchain.</p>
+<section class="secao" id="registro">
+  <div class="cab"><p class="sobre">Transparência</p><h2>O registro oficial, assinado</h2>
+    <p>A Glina publica a lista do que é oficial (domínios, telefones, perfis, carteiras, comunicados e itens revogados) e assina com uma chave privada que fica fora do código. O registro é assinado duas vezes: ECDSA P-256 (clássica, conferida com Web Crypto) e ML-DSA-65 (pós-quântica, FIPS 204). O verificador só responde se as duas conferirem e se o hash bater com o ancorado na blockchain.</p></div>
     <div class="cartao" style="margin-bottom:16px"><h3 style="margin-top:0">Âncora na blockchain</h3><dl class="kv" id="ancora"></dl></div>
     <div class="chips"><button id="adulterar">Simular registro adulterado</button><button id="restaurar">Restaurar original</button></div>
-    <div class="grade">
+    <details class="mais"><summary>Ver o conteúdo assinado e as assinaturas</summary><div class="grade">
       <div><h3>Conteúdo assinado</h3><pre id="conteudo"></pre></div>
       <div><h3>Assinatura e chave pública</h3><pre id="assin"></pre></div>
-    </div>
-  </section>
+    </div></details>
+</section>
 </main>
 
 <footer class="band"><svg class="logo" viewBox="0 0 512 512" aria-hidden="true"><defs><clipPath id="lg1dentro"><circle cx="560" cy="160" r="96"/></clipPath><linearGradient id="lg1aro" gradientUnits="userSpaceOnUse" x1="456" y1="56" x2="664" y2="264"><stop offset="0" stop-color="#e0c39a"/><stop offset="1" stop-color="#c99a87"/></linearGradient><linearGradient id="lg1m" gradientUnits="userSpaceOnUse" x1="508" y1="80" x2="612" y2="240"><stop offset="0" stop-color="#f2b2a6"/><stop offset="1" stop-color="#e07f70"/></linearGradient><radialGradient id="lg1vidro" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#3a322b"/><stop offset="1" stop-color="#1f1a16"/></radialGradient><filter id="lg1brilho" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><radialGradient id="lg1fundo" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#3a2f27"/><stop offset="1" stop-color="#16120f"/></radialGradient><rect width="512" height="512" rx="116" fill="url(#lg1fundo)"/><g transform="translate(240 236) scale(1.42) translate(-560 -160)"><g transform="rotate(-24 560 160)"><path d="M416 160 A144 46.08 0 0 1 704 160" fill="none" stroke="url(#lg1aro)" stroke-width="5" stroke-linecap="round" stroke-opacity="0.4"/></g><path d="M638 238 L694 294" stroke="url(#lg1aro)" stroke-width="32" stroke-linecap="round"/><circle cx="560" cy="160" r="104" fill="url(#lg1vidro)"/><g clip-path="url(#lg1dentro)"> <g fill="#cfaf85" fill-opacity="0.5"><circle cx="456" cy="56" r="2.6"/><circle cx="474" cy="56" r="2.6"/><circle cx="492" cy="56" r="2.6"/><circle cx="510" cy="56" r="2.6"/><circle cx="528" cy="56" r="2.6"/><circle cx="546" cy="56" r="2.6"/><circle cx="564" cy="56" r="2.6"/><circle cx="582" cy="56" r="2.6"/><circle cx="600" cy="56" r="2.6"/><circle cx="618" cy="56" r="2.6"/><circle cx="636" cy="56" r="2.6"/><circle cx="654" cy="56" r="2.6"/><circle cx="465" cy="74" r="2.6"/><circle cx="483" cy="74" r="2.6"/><circle cx="501" cy="74" r="2.6"/><circle cx="519" cy="74" r="2.6"/><circle cx="537" cy="74" r="2.6"/><circle cx="555" cy="74" r="2.6"/><circle cx="573" cy="74" r="2.6"/><circle cx="591" cy="74" r="2.6"/><circle cx="609" cy="74" r="2.6"/><circle cx="627" cy="74" r="2.6"/><circle cx="645" cy="74" r="2.6"/><circle cx="663" cy="74" r="2.6"/><circle cx="456" cy="92" r="2.6"/><circle cx="474" cy="92" r="2.6"/><circle cx="492" cy="92" r="2.6"/><circle cx="510" cy="92" r="2.6"/><circle cx="528" cy="92" r="2.6"/><circle cx="546" cy="92" r="2.6"/><circle cx="564" cy="92" r="2.6"/><circle cx="582" cy="92" r="2.6"/><circle cx="600" cy="92" r="2.6"/><circle cx="618" cy="92" r="2.6"/><circle cx="636" cy="92" r="2.6"/><circle cx="654" cy="92" r="2.6"/><circle cx="465" cy="110" r="2.6"/><circle cx="483" cy="110" r="2.6"/><circle cx="501" cy="110" r="2.6"/><circle cx="519" cy="110" r="2.6"/><circle cx="537" cy="110" r="2.6"/><circle cx="555" cy="110" r="2.6"/><circle cx="573" cy="110" r="2.6"/><circle cx="591" cy="110" r="2.6"/><circle cx="609" cy="110" r="2.6"/><circle cx="627" cy="110" r="2.6"/><circle cx="645" cy="110" r="2.6"/><circle cx="663" cy="110" r="2.6"/><circle cx="456" cy="128" r="2.6"/><circle cx="474" cy="128" r="2.6"/><circle cx="492" cy="128" r="2.6"/><circle cx="510" cy="128" r="2.6"/><circle cx="528" cy="128" r="2.6"/><circle cx="546" cy="128" r="2.6"/><circle cx="564" cy="128" r="2.6"/><circle cx="582" cy="128" r="2.6"/><circle cx="600" cy="128" r="2.6"/><circle cx="618" cy="128" r="2.6"/><circle cx="636" cy="128" r="2.6"/><circle cx="654" cy="128" r="2.6"/><circle cx="465" cy="146" r="2.6"/><circle cx="483" cy="146" r="2.6"/><circle cx="501" cy="146" r="2.6"/><circle cx="519" cy="146" r="2.6"/><circle cx="537" cy="146" r="2.6"/><circle cx="555" cy="146" r="2.6"/><circle cx="573" cy="146" r="2.6"/><circle cx="591" cy="146" r="2.6"/><circle cx="609" cy="146" r="2.6"/><circle cx="627" cy="146" r="2.6"/><circle cx="645" cy="146" r="2.6"/><circle cx="663" cy="146" r="2.6"/><circle cx="456" cy="164" r="2.6"/><circle cx="474" cy="164" r="2.6"/><circle cx="492" cy="164" r="2.6"/><circle cx="510" cy="164" r="2.6"/><circle cx="528" cy="164" r="2.6"/><circle cx="546" cy="164" r="2.6"/><circle cx="564" cy="164" r="2.6"/><circle cx="582" cy="164" r="2.6"/><circle cx="600" cy="164" r="2.6"/><circle cx="618" cy="164" r="2.6"/><circle cx="636" cy="164" r="2.6"/><circle cx="654" cy="164" r="2.6"/><circle cx="465" cy="182" r="2.6"/><circle cx="483" cy="182" r="2.6"/><circle cx="501" cy="182" r="2.6"/><circle cx="519" cy="182" r="2.6"/><circle cx="537" cy="182" r="2.6"/><circle cx="555" cy="182" r="2.6"/><circle cx="573" cy="182" r="2.6"/><circle cx="591" cy="182" r="2.6"/><circle cx="609" cy="182" r="2.6"/><circle cx="627" cy="182" r="2.6"/><circle cx="645" cy="182" r="2.6"/><circle cx="663" cy="182" r="2.6"/><circle cx="456" cy="200" r="2.6"/><circle cx="474" cy="200" r="2.6"/><circle cx="492" cy="200" r="2.6"/><circle cx="510" cy="200" r="2.6"/><circle cx="528" cy="200" r="2.6"/><circle cx="546" cy="200" r="2.6"/><circle cx="564" cy="200" r="2.6"/><circle cx="582" cy="200" r="2.6"/><circle cx="600" cy="200" r="2.6"/><circle cx="618" cy="200" r="2.6"/><circle cx="636" cy="200" r="2.6"/><circle cx="654" cy="200" r="2.6"/><circle cx="465" cy="218" r="2.6"/><circle cx="483" cy="218" r="2.6"/><circle cx="501" cy="218" r="2.6"/><circle cx="519" cy="218" r="2.6"/><circle cx="537" cy="218" r="2.6"/><circle cx="555" cy="218" r="2.6"/><circle cx="573" cy="218" r="2.6"/><circle cx="591" cy="218" r="2.6"/><circle cx="609" cy="218" r="2.6"/><circle cx="627" cy="218" r="2.6"/><circle cx="645" cy="218" r="2.6"/><circle cx="663" cy="218" r="2.6"/><circle cx="456" cy="236" r="2.6"/><circle cx="474" cy="236" r="2.6"/><circle cx="492" cy="236" r="2.6"/><circle cx="510" cy="236" r="2.6"/><circle cx="528" cy="236" r="2.6"/><circle cx="546" cy="236" r="2.6"/><circle cx="564" cy="236" r="2.6"/><circle cx="582" cy="236" r="2.6"/><circle cx="600" cy="236" r="2.6"/><circle cx="618" cy="236" r="2.6"/><circle cx="636" cy="236" r="2.6"/><circle cx="654" cy="236" r="2.6"/><circle cx="465" cy="254" r="2.6"/><circle cx="483" cy="254" r="2.6"/><circle cx="501" cy="254" r="2.6"/><circle cx="519" cy="254" r="2.6"/><circle cx="537" cy="254" r="2.6"/><circle cx="555" cy="254" r="2.6"/><circle cx="573" cy="254" r="2.6"/><circle cx="591" cy="254" r="2.6"/><circle cx="609" cy="254" r="2.6"/><circle cx="627" cy="254" r="2.6"/><circle cx="645" cy="254" r="2.6"/><circle cx="663" cy="254" r="2.6"/></g> <g transform="translate(560 160) scale(1.14) translate(-560 -160)" fill="none" stroke-linejoin="round" stroke-linecap="round">  <path d="M508 240 V80 L612 240 V80" stroke="#f2efe722" stroke-width="22"/>  <path d="M508 240 V80 L560 176 L612 80 V240" stroke="#f2b2a6" stroke-width="30" stroke-opacity=".35" filter="url(#lg1brilho)"/>  <path d="M508 240 V80 L560 176 L612 80 V240" stroke="url(#lg1m)" stroke-width="22"/> </g></g><circle cx="560" cy="160" r="104" fill="none" stroke="url(#lg1aro)" stroke-width="14"/><path d="M490 120 A80 80 0 0 1 528 88" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="6" stroke-linecap="round"/><g transform="rotate(-24 560 160)"><path d="M416 160 A144 46.08 0 0 0 704 160" fill="none" stroke="url(#lg1aro)" stroke-width="5" stroke-linecap="round" stroke-opacity="0.95"/><circle cx="649.28" cy="195.9424" r="10" fill="#f2b2a6" filter="url(#lg1brilho)"/><circle cx="649.28" cy="195.9424" r="4" fill="#fff"/></g></g></svg>ScamLina · Hacklab Glina 2026 · Desafio 10 · Cenário e dados fictícios, sem uso em produção. A ScamLina explica e alerta; não recomenda investimentos.</footer>
@@ -450,7 +517,7 @@ async function conferirSelo() {
   registro = v.valido ? v.registro : null;
   const r = v.valido ? JSON.parse(conteudoAtual) : null;
   $('#selo').innerHTML = v.valido
-    ? '<i>✓</i><span><b>Registro oficial verificado</b> · ECDSA + ML-DSA-65 · v' + esc(r.versao) + (bateCadeia ? ' · gravado no bloco #' + esc(blocoAncora) + ' (verde)' : '') + '</span>'
+    ? '<i>✓</i><span><b>Registro oficial verificado</b> · ML-DSA-65 + ECDSA' + (bateCadeia ? ' · bloco #' + esc(blocoAncora) + ' (verde)' : '') + '</span>'
     : '<i>!</i><span><b>Registro adulterado</b>' + (!ve.valido ? ' · ECDSA falhou' : '') + (!pq ? ' · ML-DSA falhou' : '') + (!bateCadeia ? ' · hash difere da blockchain' : '') + '</span>';
   if (AN) $('#ancora').innerHTML = [
     ['Rede', cadeia ? 'EVM no navegador (ethereumjs), mesmo bytecode do laboratório' : AN.rede], ['Contrato CotaGLN', '<code>' + esc(cadeia ? cadeia.endereco : AN.contrato) + '</code>'],
@@ -563,15 +630,22 @@ $('#qreset').addEventListener('click', () => { $('#qres').innerHTML = '<p class=
 $('#adulterar').addEventListener('click', () => { conteudoAtual = RA.conteudo.replace('0x1f9e8d7c6b5a4f3e2d1c0b9a8f7e6d5c4b3a2c0d', '0xbad0bad0bad0bad0bad0bad0bad0bad0bad0bad0'); conferirSelo().then(rodarTestes); });
 $('#restaurar').addEventListener('click', () => { conteudoAtual = RA.conteudo; conferirSelo().then(rodarTestes); });
 
-const VIEWS = ['verificar', 'assinar', 'testes', 'protocolo', 'explorador', 'quantico', 'registro'];
+const FERR = ['verificar', 'assinar', 'quantico', 'explorador'];
+let primeiraRota = true;
 function rota() {
-  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'verificar';
-  if ($('#v-' + v).hidden) scrollTo(0, 0);
-  VIEWS.forEach(n => { $('#v-' + n).hidden = n !== v; });
-  document.querySelectorAll('nav a').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + v));
-  const ativo = document.querySelector('nav a[aria-current]'), nv = ativo && ativo.parentElement;
-  if (nv && nv.scrollWidth > nv.clientWidth) nv.scrollTo({left: ativo.offsetLeft - (nv.clientWidth - ativo.offsetWidth) / 2, behavior: 'smooth'});
+  let v = location.hash.slice(1); if (v === 'testes') v = 'resultados';
+  const comportamento = primeiraRota ? 'auto' : 'smooth';
+  if (!v || FERR.includes(v)) {
+    const f = v || 'verificar';
+    FERR.forEach(n => { $('#v-' + n).hidden = n !== f; });
+    document.querySelectorAll('.abas a').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + f));
+    if (v) scrollTo({top: $('#ferramenta').getBoundingClientRect().top + scrollY - 66, behavior: comportamento});
+  } else { const el = document.getElementById(v); if (el) el.scrollIntoView({behavior: comportamento}); }
+  document.querySelectorAll('.topbar nav a').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + v));
+  primeiraRota = false;
 }
+// clicar de novo no mesmo link também rola (o hash não muda, então não há hashchange)
+document.addEventListener('click', ev => { const a = ev.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') === location.hash) setTimeout(rota, 0); });
 addEventListener('hashchange', rota); rota();
 
 desenharCadeia();

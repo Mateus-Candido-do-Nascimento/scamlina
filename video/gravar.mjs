@@ -65,7 +65,7 @@ const rolar = (p, sel, onde = 'center') => p.evaluate(([s, o]) => {
   const y = o === 'topo' ? scrollY + r.top - 16 : scrollY + r.top - (innerHeight - 70 - r.height) / 2;
   scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
 }, [sel, onde]).then(() => espera(800));
-const aba = async (p, h) => { await p.evaluate(() => scrollTo({ top: 0 })); await clicar(p, `nav a[href="#${h}"]`); await espera(700); };
+const aba = async (p, h) => { await rolar(p, '.abas', 'center'); await clicar(p, `.abas a[href="#${h}"]`); await espera(1200); };
 
 const GOLPE = 'Oi, aqui é o Rafael, seu assessor da Glina. Mudei de número. Para garantir a cota de hoje faça um Pix para a chave CPF 123.456.789-00, rentabilidade garantida de 3% ao mês.';
 
@@ -74,7 +74,7 @@ const CENAS = [
   { id: '00-gancho', ms: 6000, legenda: 'Chegou no seu celular. <b>É golpe?</b>',
     acao: async (p) => { await capa(p, `<div class="zap"><div class="de"><i>?</i>Número desconhecido · “Rafael, assessor Glina”</div><div class="bolha">${GOLPE}<small>09:41</small></div></div><h1>Isso é mesmo da Glina?</h1>`); } },
   { id: '01-golpe', ms: 9000, legenda: 'Cole a mensagem no ScamLina: <b>PERIGO</b>. Pix para pessoa física e ganho garantido.',
-    acao: async (p) => { await tirarCapa(p); await rolar(p, '#v-verificar .grade', 'topo'); await p.fill('#entrada', ''); await clicar(p, '#entrada'); await p.fill('#entrada', GOLPE); await espera(400); await clicar(p, '#conferir'); } },
+    acao: async (p) => { await tirarCapa(p); await espera(1500); await rolar(p, '#v-verificar .grade', 'topo'); await p.fill('#entrada', ''); await clicar(p, '#entrada'); await p.fill('#entrada', GOLPE); await espera(400); await clicar(p, '#conferir'); } },
   { id: '02-link', ms: 8000, legenda: '“gl<b>1</b>na.tech” troca o i pelo número 1. O registro oficial não reconhece.',
     acao: async (p) => { await p.fill('#entrada', ''); await clicar(p, '#entrada'); await p.type('#entrada', 'https://gl1na.tech/login', { delay: 55 }); await clicar(p, '#conferir'); } },
   { id: '03-oficial', ms: 6000, legenda: 'Código de um comunicado verdadeiro: <b>OFICIAL</b>, conferido no registro assinado.',
@@ -90,7 +90,7 @@ const CENAS = [
   { id: '07-contrato', ms: 10000, legenda: 'Contrato Solidity numa EVM no navegador. Painel invadido manda emitir 20.000 cotas: <b>o contrato recusa</b>.',
     prep: async (p) => { await aba(p, 'explorador'); await rolar(p, '#ataques', 'topo'); }, acao: async (p) => { await clicar(p, '#ataques [data-a="limite"]'); await espera(1500); await rolar(p, '#txresultado', 'topo'); } },
   { id: '08-numeros', ms: 6500, legenda: '<b>35/36</b> acertos · <b>21/21</b> golpes detectados · <b>0</b> falsos positivos.',
-    prep: async (p) => { await aba(p, 'testes'); await rolar(p, '#metricas', 'center'); }, acao: async () => {} },
+    prep: async (p) => { await rolar(p, '#resultados', 'topo'); await espera(400); }, acao: async () => {} },
   { id: '09-lab', ms: 7500, legenda: 'Do lado da empresa: cada ataque funciona no modo vulnerável e é <b>bloqueado no seguro</b>.',
     prep: async (p) => { await p.goto(LAB); await prepararPagina(p); await pulso(); }, acao: async () => {} },
   { id: '10-fim', ms: 6000, legenda: '',
