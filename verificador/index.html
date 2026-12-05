@@ -165,6 +165,7 @@ h2{font-size:28px}
 .v-atencao{background:linear-gradient(135deg,#f0b43c,#c48812);color:#1f1a14}
 .v-perigo{background:linear-gradient(135deg,#e5534b,#b3322b)}
 .grade.q1{grid-template-columns:minmax(0,1fr)}.q1 .tempo dd{max-width:80ch}
+.pisca{animation:pisca .45s cubic-bezier(.2,.8,.2,1)}@keyframes pisca{from{opacity:.35;transform:translateY(10px)}}@media(prefers-reduced-motion:reduce){.pisca{animation:none}}
 .titulo-r{font:700 21px/1.25 "Exo 2",Inter,sans-serif;margin:4px 0 6px}
 @media(max-width:600px){.faixa .aovivo{display:none}.faixa .in{padding-block:6px;gap:6px}.selo{width:100%}.veredito{gap:12px;padding:16px}.veredito i{width:44px;height:44px;font-size:24px}.veredito .risco{display:none}.chip{min-height:40px}button.pri.grande{width:100%}.topo-v .tag{font-size:16px}}
 </style>
@@ -205,7 +206,7 @@ h2{font-size:28px}
         <a class="pq" href="#quantico"><i aria-hidden="true"></i>Pronto para a era pós-quântica · ML-DSA-65 (NIST FIPS 204)</a>
         <p class="nota">Cenário e dados fictícios (Hacklab Glina 2026). Nada sai do seu navegador: a conferência é feita aqui, contra um registro assinado digitalmente pela empresa.</p>
       </div>
-      <div class="cartao" id="resultado" aria-live="polite"><p class="vazio">O resultado aparece aqui, com o carimbo, os motivos e a explicação em português.</p></div>
+      <div class="cartao" id="resultado" aria-live="polite"><p class="vazio"><b>Cole algo ao lado e clique em Conferir agora</b>, ou toque num exemplo.<br>O veredito aparece aqui: OFICIAL, NÃO RECONHECIDO ou REVOGADO, com os motivos e a explicação em português.</p></div>
     </div>
   </section>
 
@@ -468,7 +469,7 @@ function veredito(risco, texto, extra) {
 }
 function cartaoResultado(r) {
   if (!registro) return veredito('perigo', 'SEM REGISTRO VÁLIDO', '') + '<p>A assinatura do registro oficial não confere. A ScamLina não responde com base em dados adulterados.</p>';
-  if (r.tipo === 'vazio') return '<p class="vazio">Cole algo à esquerda.</p>';
+  if (r.tipo === 'vazio') return '<p class="vazio"><b>A caixa está vazia.</b> Cole um link, código, carteira, @perfil, telefone, mensagem ou transação, ou toque num exemplo.</p>';
   const tipos = {link:'Link',codigo:'Código de comunicado',carteira:'Carteira',telefone:'Telefone',perfil:'Perfil',texto:'Mensagem',transacao:'Transação'};
   let h = veredito(r.risco, CARIMBO[r.veredito], 'Risco: ' + LC.NOME_RISCO[r.risco]) +
     '<p class="titulo-r">' + esc(r.titulo) + '</p>' +
@@ -500,7 +501,13 @@ function detalheTx(d, curto) {
   return h;
 }
 
-function conferir() { $('#resultado').innerHTML = cartaoResultado(LC.verificar($('#entrada').value, registro || {dominios:[{host:'x'}]})); }
+let tConf = 0;
+function conferir() {
+  const el = $('#resultado'), txt = $('#entrada').value;
+  clearTimeout(tConf); el.classList.remove('pisca');
+  el.innerHTML = '<p class="vazio">Conferindo no registro oficial assinado…</p>';
+  tConf = setTimeout(() => { el.innerHTML = cartaoResultado(LC.verificar(txt, registro || {dominios:[{host:'x'}]})); void el.offsetWidth; el.classList.add('pisca'); }, 260);
+}
 
 const EXEMPLOS = [['Link oficial','https://app.glina.tech/login'],['Link falso','https://gl1na.tech/login'],['Código válido','GLN-7K3F-92QA'],['Código falso','GLN-8X2P-1KQ9'],['Carteira envenenada','0x1f9eaa11bb22cc33dd44ee55ff66aa77bb882c0d'],['Falso assessor', casos.find(c => c.descricao === 'Falso assessor pedindo Pix').entrada],['Perfil falso','@glina.oficial.invest']];
 $('#exemplos').innerHTML = '<span class="nota">Experimente:</span>' + EXEMPLOS.map((e, i) => '<button class="chip" data-i="' + i + '">' + esc(e[0]) + '</button>').join('');
@@ -568,7 +575,7 @@ function rota() {
 addEventListener('hashchange', rota); rota();
 
 desenharCadeia();
-iniciarCadeia().then(conferirSelo).then(() => { $('#entrada').value = 'https://gl1na.tech/login'; conferir(); carregarTx(); rodarTestes(); });
+iniciarCadeia().then(conferirSelo).then(() => { carregarTx(); rodarTestes(); });
 }
 </script>
 </body>
