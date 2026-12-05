@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lina Confere</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: explorador de blocos sério e calmo; a Lina traduz o técnico para gente comum.
+   IDEA: um block explorer (referência: Etherscan) cujo "recibo" é o veredito; prévia de assinatura no estilo das carteiras (Rabby/Uniswap).
+   PICTURE: faixa de blocos encadeados no topo, com o bloco da âncora do registro aceso; recibo com selo de status.
+   COLOUR and TYPE: noite petróleo da Lina, laranja como acento, verde/âmbar/vermelho só para status; Figtree + JetBrains Mono para hashes.
+   LAYOUT: barra superior, faixa da cadeia, abas tipo explorer, grade entrada | recibo. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#f3f6f7,#08151a);--card:light-dark(#ffffff,#0f2229);--card2:light-dark(#eef3f4,#132c34);--ink:light-dark(#0e2229,#e6eef0);--muted:light-dark(#5a6d73,#8ea4aa);
+ --petro:#0f4c5c;--petro2:light-dark(#0f4c5c,#6cc3d5);--laranja:#e0692e;--linha:light-dark(#dbe4e6,#1d3a43);
+ --ok:light-dark(#0f8a5f,#3ddc97);--at:light-dark(#a16207,#fbbf24);--pe:light-dark(#c0262d,#ff6b6b);--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,36px) max(5vw,16px)}
+.topo{background:linear-gradient(160deg,#0b2a33 0%,#0f4c5c 70%,#12586a 100%);color:#e6eef0;padding-bottom:0}
+.topo .in{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.marca{display:flex;gap:14px;align-items:center}
+.marca .logo{width:46px;height:46px;border-radius:12px;background:var(--laranja);display:grid;place-items:center;font:800 22px Figtree;color:#fff;box-shadow:0 6px 18px rgba(224,105,46,.35)}
+h1{font-size:clamp(30px,4.2vw,44px);line-height:1.05;margin:0;font-weight:800}
+h1 small{display:block;font-size:16px;font-weight:400;opacity:.85;margin-top:6px}
+.selo{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:10px 14px;font-size:14px}
+.selo b{font-size:15px}
+.cadeia{max-width:1240px;margin:22px auto 0;display:flex;gap:0;overflow-x:auto;padding-bottom:4px}
+.bloco{flex:0 0 auto;min-width:150px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:10px 12px;font-size:12px;position:relative}
+.bloco+.bloco{margin-left:28px}
+.bloco+.bloco::before{content:"";position:absolute;left:-28px;top:50%;width:28px;height:2px;background:rgba(255,255,255,.35)}
+.bloco b{display:block;font-size:15px}
+.bloco code{font-family:var(--mono);opacity:.8;font-size:11px}
+.bloco.ancora{border-color:var(--laranja);background:rgba(224,105,46,.18);box-shadow:0 0 0 3px rgba(224,105,46,.18)}
+.bloco.ancora::after{content:"âncora do registro";position:absolute;top:-10px;right:10px;background:var(--laranja);color:#fff;font-size:10px;font-weight:700;padding:1px 8px;border-radius:99px}
+nav{max-width:1240px;margin:18px auto 0;display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:#d6e4e7;text-decoration:none;padding:11px 16px;border-radius:12px 12px 0 0;font-weight:600;min-height:44px;font-size:15px}
+nav a:hover{color:#fff;background:rgba(255,255,255,.06)}
+nav a[aria-current]{background:var(--bg);color:var(--ink)}
+main{max-width:1240px;margin:auto}
+section[hidden]{display:none}
+h2{font-size:26px;line-height:1.15;margin:0 0 8px}
+h3{font-size:17px}
+.lead{color:var(--muted);max-width:70ch;margin:0 0 18px}
+.grade{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.grade{grid-template-columns:minmax(0,1fr)}}
+textarea,select{width:100%;font:16px/1.45 Figtree,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--linha);border-radius:14px;padding:14px}
+textarea{min-height:150px;resize:vertical}
+textarea:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--laranja);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button{font:600 15px Figtree,sans-serif;min-height:44px;padding:10px 16px;border-radius:12px;border:1.5px solid var(--petro2);background:transparent;color:var(--petro2);cursor:pointer}
+button.pri{background:var(--laranja);border-color:var(--laranja);color:#fff;padding-inline:24px}
+.chip{font-weight:500;font-size:14px;border-color:var(--linha);color:var(--ink);background:var(--card)}
+.cartao{background:var(--card);border:1px solid var(--linha);border-radius:18px;padding:20px;box-shadow:0 10px 30px light-dark(rgba(15,76,92,.07),rgba(0,0,0,.35))}
+.recibo-topo{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border-bottom:1px dashed var(--linha);padding-bottom:12px;margin-bottom:12px}
+.carimbo{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:6px 14px;font-weight:800;font-size:clamp(18px,2.6vw,24px);background:color-mix(in srgb,currentColor 14%,transparent);border:1.5px solid currentColor}
+.carimbo::before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor}
+.r-baixo{color:var(--ok)}.r-atencao{color:var(--at)}.r-perigo{color:var(--pe)}
+.pilula{display:inline-block;border-radius:99px;padding:3px 12px;font-size:13px;font-weight:700;border:1px solid currentColor;white-space:nowrap}
+.motivos{padding-left:20px;margin:10px 0}
+.motivos li{margin:4px 0}
+.lina{display:flex;gap:12px;align-items:flex-start;margin-top:14px;background:var(--card2);border-left:4px solid var(--laranja);border-radius:12px;padding:14px}
+.lina svg{flex:none;width:48px;height:48px}
+.lina p{margin:0}
+.vazio{color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{color:var(--muted);font-weight:600;font-size:13px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--linha);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap;font-family:var(--mono);font-size:14px}
+code,pre{font-family:var(--mono)}
+code{overflow-wrap:anywhere;font-size:12.5px}
+.pos{color:var(--ok)}.neg{color:var(--pe)}
+.metricas{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0 18px}
+.metricas div{background:var(--card);border:1px solid var(--linha);border-radius:14px;padding:14px}
+.metricas b{display:block;font-size:clamp(26px,4vw,34px);line-height:1.1;font-family:var(--mono)}
+.passos{counter-reset:p;list-style:none;padding:0}
+.passos li{counter-increment:p;position:relative;padding:0 0 14px 56px}
+.passos li::before{content:counter(p);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:12px;background:var(--petro);color:#fff;display:grid;place-items:center;font-weight:800}
+.tempo{display:grid;grid-template-columns:90px minmax(0,1fr);gap:4px 16px}
+.tempo dt{font-weight:800;color:var(--laranja);white-space:nowrap;font-family:var(--mono);font-size:14px}
+.tempo dd{margin:0 0 10px}
+pre{overflow-x:auto;background:var(--card2);border:1px solid var(--linha);border-radius:12px;padding:12px;font-size:12px;max-height:340px}
+.kv{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 14px;font-size:14px}
+.kv dt{color:var(--muted)}.kv dd{margin:0}
+.nota{font-size:13px;color:var(--muted)}
+footer{max-width:1240px;margin:auto;color:var(--muted);font-size:14px}
+@media(max-width:600px){.kv{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band topo">
+  <div class="in">
+    <div class="marca"><div class="logo" aria-hidden="true">L</div><h1>Lina Confere<small>Isso é mesmo da Glina? Confira em 10 segundos, antes de clicar, pagar ou assinar.</small></h1></div>
+    <div class="selo" id="selo" role="status"><span>Conferindo a assinatura do registro oficial…</span></div>
+  </div>
+  <div class="cadeia" id="cadeia" aria-label="Últimos blocos da rede de teste"></div>
+  <nav aria-label="Seções">
+    <a href="#verificar">Verificar</a>
+    <a href="#assinar">Antes de assinar</a>
+    <a href="#testes">Testes</a>
+    <a href="#protocolo">Protocolo</a>
+    <a href="#registro">Registro assinado</a>
+  </nav>
+</header>
+
+<main class="band">
+  <section id="v-verificar">
+    <div class="grade">
+      <div>
+        <h2>Cole aqui o que você recebeu</h2>
+        <p class="lead">Link, código do comunicado (GLN-XXXX-XXXX), carteira, telefone, @perfil, a mensagem inteira ou uma transação. A Lina descobre o tipo sozinha.</p>
+        <label for="entrada" class="nota">O que você quer conferir?</label>
+        <textarea id="entrada" placeholder="Ex.: https://app.glina.tech  ·  GLN-7K3F-92QA  ·  0x1f9e…2c0d  ·  “Oi, sou seu assessor, mudei de número…”"></textarea>
+        <div class="chips" id="exemplos" aria-label="Exemplos"></div>
+        <button class="pri" id="conferir">Conferir</button>
+        <p class="nota">Cenário e dados fictícios (Hacklab Glina 2026). Nada sai do seu navegador: a conferência é feita aqui, contra um registro assinado digitalmente pela empresa.</p>
+      </div>
+      <div class="cartao" id="resultado" aria-live="polite"><p class="vazio">O resultado aparece aqui, com o carimbo, os motivos e o recado da Lina.</p></div>
+    </div>
+  </section>
+
+  <section id="v-assinar" hidden>
+    <h2>Antes de assinar: o que essa transação faz?</h2>
+    <p class="lead">A carteira mostra números e códigos. A Lina traduz: qual função, para quem, quanto, quem ganha permissão, e como fica o seu saldo depois. Escolha um exemplo ou cole uma transação em JSON (<code>{"para":"0x…","dados":"0x…","valor":"0"}</code>).</p>
+    <div class="grade">
+      <div>
+        <label for="txex" class="nota">Exemplos de transações fictícias</label>
+        <select id="txex"></select>
+        <label for="txin" class="nota" style="display:block;margin-top:12px">Transação</label>
+        <textarea id="txin" style="font-family:ui-monospace,monospace;font-size:13px"></textarea>
+        <button class="pri" id="decodificar" style="margin-top:10px">Traduzir transação</button>
+        <p class="nota">Carteira de demonstração: <code id="eu"></code> com 5.000 USDt, 12,5 cotas GLN-USD e 0,2 ETH-teste.</p>
+      </div>
+      <div class="cartao" id="txres" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="v-testes" hidden>
+    <h2>Acertos, erros e falsos positivos</h2>
+    <p class="lead">Rodamos as heurísticas contra casos legítimos e golpes conhecidos. A resposta certa de cada caso foi definida antes. Falso positivo = algo legítimo marcado como perigo (o tipo de erro que faz a pessoa parar de confiar no alerta).</p>
+    <div class="metricas" id="metricas"></div>
+    <div class="scroll"><table class="stack" id="tabcasos"><thead><tr><th>Grupo</th><th>Caso</th><th>Golpe?</th><th>Esperado</th><th>Obtido</th><th>Resultado</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section id="v-protocolo" hidden>
+    <div class="grade">
+      <div>
+        <h2>Protocolo do investidor: 3 passos</h2>
+        <ol class="passos">
+          <li><b>Todo comunicado oficial tem um código.</b> E-mails, WhatsApp e PDFs da Glina trazem um código <code>GLN-XXXX-XXXX</code>. Sem código, não é oficial.</li>
+          <li><b>Confira aqui, não no link da mensagem.</b> Digite confere.glina.tech você mesmo (ou abra pelo app) e cole o código, o link, a carteira ou o número. O resultado vem de um registro assinado pela Glina: se alguém adulterar, o selo no topo fica vermelho.</li>
+          <li><b>Antes de assinar, leia a tradução.</b> Cole a transação na aba "Antes de assinar". Se aparecer "ILIMITADO", "OUTRA carteira" ou "desconhecido", pare.</li>
+        </ol>
+        <h2 style="margin-top:12px">O que a Glina nunca faz</h2>
+        <ul class="motivos" id="nunca"></ul>
+      </div>
+      <div class="cartao">
+        <h2>Golpe em andamento: os primeiros 30 minutos</h2>
+        <dl class="tempo">
+          <dt>0–5 min</dt><dd>Alerta chega (denúncia no app, Lina Confere registrando "código não existe" em série, monitoramento de domínios). Plantão abre o incidente e nomeia um responsável.</dd>
+          <dt>5–10 min</dt><dd>Confirmar: guardar print, link, carteira e número. Adicionar o domínio/carteira/perfil à lista de revogados e <b>republicar o registro assinado</b>: o verificador passa a dizer "perigo" para todos.</dd>
+          <dt>10–15 min</dt><dd>Contenção: pedir derrubada do domínio (registrador/hospedagem), denunciar perfil à rede social, bloquear saques suspeitos das contas afetadas, pausar no contrato as carteiras envolvidas.</dd>
+          <dt>15–20 min</dt><dd>Comunicar: aviso no app e push com código GLN oficial ("não clique em X; confira sempre aqui"). Script de atendimento para a central.</dd>
+          <dt>20–30 min</dt><dd>Vítimas: contato ativo, orientação de boletim de ocorrência, revogar autorizações (approve) pela página de permissões, registro para órgãos reguladores. Abrir revisão pós-incidente.</dd>
+        </dl>
+        <p class="nota">Versão completa com responsáveis e modelos de mensagem em docs/PROTOCOLO.md no repositório.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="v-registro" hidden>
+    <h2>O registro oficial, assinado</h2>
+    <p class="lead">A Glina publica a lista do que é oficial (domínios, telefones, perfis, carteiras, comunicados e itens revogados) e assina com uma chave privada que fica fora do código. O verificador confere a assinatura com a chave pública (ECDSA P-256, Web Crypto) antes de responder qualquer coisa.</p>
+    <div class="cartao" style="margin-bottom:16px"><h3 style="margin-top:0">Âncora na blockchain</h3><dl class="kv" id="ancora"></dl></div>
+    <div class="chips"><button id="adulterar">Simular registro adulterado</button><button id="restaurar">Restaurar original</button></div>
+    <div class="grade">
+      <div><h3>Conteúdo assinado</h3><pre id="conteudo"></pre></div>
+      <div><h3>Assinatura e chave pública</h3><pre id="assin"></pre></div>
+    </div>
+  </section>
+</main>
+
+<footer class="band">Lina Confere · Hacklab Glina 2026 · Desafio 10 · Cenário e dados fictícios, sem uso em produção. A Lina explica e alerta; ela não recomenda investimentos.</footer>
+
+<script src="registro_assinado.js"></script>
+<script src="ancora_onchain.js"></script>
+<script src="nucleo.js"></script>
+<script src="casos.js"></script>
+<script>
+{
+const LC = window.LinaConfere, RA = window.REGISTRO_ASSINADO;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let registro = null, conteudoAtual = RA.conteudo;
+const casos = window.construirCasos(LC);
+const CARIMBO = {oficial:'OFICIAL', nao_reconhecido:'NÃO RECONHECIDO', revogado:'REVOGADO'};
+const LINA_SVG = '<svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="#0f4c5c"/><circle cx="26" cy="22" r="11" fill="#f1e6d3"/><path d="M10 46c3-9 9-13 16-13s13 4 16 13" fill="#c8551f"/><circle cx="22" cy="21" r="1.8" fill="#14262b"/><circle cx="30" cy="21" r="1.8" fill="#14262b"/><path d="M22 26q4 3 8 0" stroke="#14262b" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>';
+
+const AN = window.ANCORA_ONCHAIN || null;
+const curto = h => String(h).replace(/^0x/, '').slice(0, 6) + '…' + String(h).slice(-4);
+async function sha256hex(t) {
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+function desenharCadeia() {
+  if (!AN) return;
+  $('#cadeia').innerHTML = AN.blocos.slice().reverse().map(b =>
+    '<div class="bloco' + (b.numero === AN.bloco ? ' ancora' : '') + '"><b>#' + esc(b.numero) + '</b><code>' + esc(curto(b.hash)) + '</code><br>' + esc(b.txs) + ' tx</div>').join('');
+}
+async function conferirSelo() {
+  const v = await LC.verificarRegistro(RA, conteudoAtual);
+  const hashAtual = await sha256hex(conteudoAtual);
+  const bateCadeia = !!AN && hashAtual === AN.hash_registro.replace(/^0x/, '');
+  registro = v.valido ? v.registro : null;
+  const r = v.valido ? JSON.parse(conteudoAtual) : null;
+  $('#selo').innerHTML = v.valido
+    ? '<span style="font-size:22px">✔</span><span><b>Registro oficial verificado</b><br>assinatura ECDSA ok · versão ' + esc(r.versao) + (bateCadeia ? ' · hash confere com o bloco #' + esc(AN.bloco) : '') + '</span>'
+    : '<span style="font-size:22px">✖</span><span><b>Assinatura inválida</b><br>registro adulterado' + (AN && !bateCadeia ? ' · hash difere da blockchain' : '') + '</span>';
+  if (AN) $('#ancora').innerHTML = [
+    ['Rede', AN.rede], ['Chain ID', AN.chain_id], ['Contrato CotaGLN', '<code>' + esc(AN.contrato) + '</code>'],
+    ['Função', '<code>' + esc(AN.funcao) + '</code>'], ['Bloco / tx', '#' + esc(AN.bloco) + ' · <code>' + esc(curto(AN.tx)) + '</code>'],
+    ['Hash ancorado', '<code>' + esc(AN.hash_registro) + '</code>'], ['Hash do registro exibido', '<code>' + esc(hashAtual) + '</code>'],
+    ['Resultado', bateCadeia ? '<b class="r-baixo">✔ iguais: é o registro publicado on-chain</b>' : '<b class="r-perigo">✖ diferentes: registro não é o publicado</b>']
+  ].map(([k, val]) => '<dt>' + esc(k) + '</dt><dd>' + (String(val).startsWith('<') ? val : esc(val)) + '</dd>').join('');
+  $('#selo').style.background = v.valido ? 'rgba(95,211,154,.18)' : 'rgba(255,138,128,.3)';
+  $('#conteudo').textContent = JSON.stringify(JSON.parse(conteudoAtual), null, 2);
+  $('#assin').textContent = 'algoritmo: ' + RA.algoritmo + '\nassinatura (r||s, base64):\n' + RA.assinatura + '\n\nchave pública (JWK):\n' + JSON.stringify(RA.chave_publica, null, 2) + '\n\nverificação: ' + (v.valido ? 'VÁLIDA' : 'INVÁLIDA');
+  if ($('#entrada').value.trim()) conferir();
+}
+
+function cartaoResultado(r) {
+  if (!registro) return '<span class="carimbo r-perigo">SEM REGISTRO VÁLIDO</span><p>A assinatura do registro oficial não confere. A Lina não responde com base em dados adulterados.</p>';
+  if (r.tipo === 'vazio') return '<p class="vazio">Cole algo à esquerda.</p>';
+  const tipos = {link:'Link',codigo:'Código de comunicado',carteira:'Carteira',telefone:'Telefone',perfil:'Perfil',texto:'Mensagem',transacao:'Transação'};
+  let h = '<div class="recibo-topo"><span class="carimbo r-' + r.risco + '">' + CARIMBO[r.veredito] + '</span><span class="pilula r-' + r.risco + '">Risco: ' + LC.NOME_RISCO[r.risco] + '</span></div>' +
+    '<p class="nota" style="margin:0">Tipo detectado: ' + esc(tipos[r.tipo] || r.tipo) + ' · conferido contra o registro v' + esc(registro.versao) + '</p>' +
+    '<p style="margin:6px 0"><b style="font-size:20px">' + esc(r.titulo) + '</b></p>' +
+    (r.motivos.length ? '<ul class="motivos">' + r.motivos.map(m => '<li>' + esc(m) + '</li>').join('') + '</ul>' : '');
+  if (r.decodificacao) h += detalheTx(r.decodificacao, true);
+  return h + '<div class="lina">' + LINA_SVG + '<p><b>Lina diz:</b> ' + esc(r.decodificacao ? linaTx(r.decodificacao) : r.lina) + '</p></div>';
+}
+
+function linaTx(d) {
+  if (d.risco === 'perigo') return d.resumo + ' Eu não assinaria. Se alguém está te apressando, desconfie ainda mais.';
+  if (d.risco === 'atencao') return d.resumo + ' Dá para seguir, mas leia o aviso com calma antes.';
+  return d.resumo + ' Está tudo conforme o registro oficial.';
+}
+
+function detalheTx(d, curto) {
+  let h = '<h3 style="margin:14px 0 4px">' + esc(d.legivel || d.funcao) + ' <span class="nota">(' + esc(d.funcao) + (d.seletor ? ' · ' + esc(d.seletor) : '') + ')</span></h3>' +
+    '<p class="nota">Contrato: ' + (d.contrato.endereco ? '<code>' + esc(d.contrato.endereco) + '</code> · ' : '') + esc(d.contrato.rotulo || 'desconhecido') + '</p>';
+  if (d.parametros.length) h += '<table><thead><tr><th>Parâmetro</th><th>Valor</th></tr></thead><tbody>' +
+    d.parametros.map(p => '<tr><td>' + esc(p.nome) + '</td><td><code>' + esc(p.valor) + '</code>' + (p.legivel ? '<br><span class="nota">' + esc(p.legivel) + '</span>' : '') + '</td></tr>').join('') + '</tbody></table>';
+  if (curto) return h;
+  if (d.alertas.length) h += '<ul class="motivos">' + d.alertas.map(a => '<li class="r-' + a.risco + '">' + esc(a.msg) + '</li>').join('') + '</ul>';
+  if (d.exposicoes && d.exposicoes.length) h += '<h3 style="margin:14px 0 4px">Quem ganha permissão</h3><table><thead><tr><th>Quem</th><th>Sobre</th><th class="n">Limite</th></tr></thead><tbody>' +
+    d.exposicoes.map(e => '<tr><td><code>' + esc(e.quem) + '</code></td><td>' + esc(e.ativo) + '</td><td class="n">' + esc(e.limite) + '</td></tr>').join('') + '</tbody></table>';
+  if (d.simulacao) h += '<h3 style="margin:14px 0 4px">Seu saldo: antes e depois</h3><table><thead><tr><th>Ativo</th><th class="n">Antes</th><th class="n">Depois</th><th class="n">Variação</th></tr></thead><tbody>' +
+    d.simulacao.map(s => '<tr><td>' + esc(s.ativo) + '</td><td class="n">' + esc(s.antes) + '</td><td class="n">' + esc(s.depois) + '</td><td class="n ' + (s.variacao[0] === '+' ? 'pos' : s.variacao[0] === '−' ? 'neg' : '') + '">' + esc(s.variacao) + '</td></tr>').join('') + '</tbody></table>' +
+    '<p class="nota">Autorizações não mudam o saldo na hora. Elas deixam alguém mexer nele depois. Por isso aparecem na tabela de permissões.</p>';
+  if (d.sinais.length) h += '<p class="nota">Sinais: ' + d.sinais.map(esc).join(', ') + '</p>';
+  return h;
+}
+
+function conferir() { $('#resultado').innerHTML = cartaoResultado(LC.verificar($('#entrada').value, registro || {dominios:[{host:'x'}]})); }
+
+const EXEMPLOS = [['Link oficial','https://app.glina.tech/login'],['Link falso','https://gl1na.tech/login'],['Código válido','GLN-7K3F-92QA'],['Código falso','GLN-8X2P-1KQ9'],['Carteira envenenada','0x1f9eaa11bb22cc33dd44ee55ff66aa77bb882c0d'],['Falso assessor', casos.find(c => c.descricao === 'Falso assessor pedindo Pix').entrada],['Perfil falso','@glina.oficial.invest']];
+$('#exemplos').innerHTML = EXEMPLOS.map((e, i) => '<button class="chip" data-i="' + i + '">' + esc(e[0]) + '</button>').join('');
+$('#exemplos').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; $('#entrada').value = EXEMPLOS[b.dataset.i][1]; conferir(); });
+$('#conferir').addEventListener('click', conferir);
+$('#entrada').addEventListener('keydown', ev => { if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) conferir(); });
+
+const txCasos = casos.filter(c => c.grupo === 'Transação');
+$('#txex').innerHTML = txCasos.map((c, i) => '<option value="' + i + '">' + esc(c.descricao) + '</option>').join('');
+$('#eu').textContent = LC.CARTEIRA_DEMO;
+function decodificar() {
+  if (!registro) { $('#txres').innerHTML = cartaoResultado({}); return; }
+  const d = LC.decodificarTransacao($('#txin').value, registro);
+  $('#txres').innerHTML = '<div class="recibo-topo"><span class="carimbo r-' + d.risco + '">' + LC.NOME_RISCO[d.risco].toUpperCase() + '</span><span class="nota">prévia da assinatura</span></div>' +
+    '<p style="font-size:18px;margin:0"><b>' + esc(d.resumo) + '</b></p>' + detalheTx(d, false) +
+    '<div class="lina">' + LINA_SVG + '<p><b>Lina diz:</b> ' + esc(linaTx(d)) + '</p></div>';
+}
+function carregarTx() { $('#txin').value = JSON.stringify(JSON.parse(txCasos[$('#txex').value].entrada), null, 2); decodificar(); }
+$('#txex').addEventListener('change', carregarTx);
+$('#decodificar').addEventListener('click', decodificar);
+
+function rodarTestes() {
+  if (!registro) return;
+  let acertos = 0, fp = 0, leg = 0, golpes = 0, golpesPegos = 0;
+  const linhas = casos.map(c => {
+    const r = LC.verificar(c.entrada, registro), ok = r.risco === c.esperado;
+    acertos += ok; if (c.legitimo) { leg++; if (r.risco === 'perigo') fp++; } else { golpes++; if (r.risco !== 'baixo') golpesPegos++; }
+    return '<tr><td>' + esc(c.grupo) + '</td><td>' + esc(c.descricao) + '</td><td>' + (c.legitimo ? 'não' : 'sim') + '</td><td class="r-' + c.esperado + '">' + LC.NOME_RISCO[c.esperado] + '</td><td class="r-' + r.risco + '">' + LC.NOME_RISCO[r.risco] + '</td><td>' + (ok ? '✔ acerto' : '✖ erro: ' + esc(r.titulo)) + '</td></tr>';
+  });
+  $('#tabcasos tbody').innerHTML = linhas.join('');
+  const pct = (a, b) => (100 * a / b).toFixed(1).replace('.', ',') + '%';
+  $('#metricas').innerHTML = [['Acertos', acertos + '/' + casos.length, pct(acertos, casos.length)], ['Golpes detectados', golpesPegos + '/' + golpes, pct(golpesPegos, golpes) + ' marcados como atenção ou perigo'], ['Falsos positivos', fp + '/' + leg, pct(fp, leg) + ' dos casos legítimos'], ['Erros conhecidos', (casos.length - acertos), 'listados abaixo, sem esconder']]
+    .map(m => '<div><span class="nota">' + m[0] + '</span><b>' + m[1] + '</b><span class="nota">' + m[2] + '</span></div>').join('');
+}
+
+$('#nunca').innerHTML = JSON.parse(RA.conteudo).regras_que_nunca_quebramos.map(r => '<li>' + esc(r) + '</li>').join('');
+$('#adulterar').addEventListener('click', () => { conteudoAtual = RA.conteudo.replace('0x1f9e8d7c6b5a4f3e2d1c0b9a8f7e6d5c4b3a2c0d', '0xbad0bad0bad0bad0bad0bad0bad0bad0bad0bad0'); conferirSelo().then(rodarTestes); });
+$('#restaurar').addEventListener('click', () => { conteudoAtual = RA.conteudo; conferirSelo().then(rodarTestes); });
+
+const VIEWS = ['verificar', 'assinar', 'testes', 'protocolo', 'registro'];
+function rota() {
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'verificar';
+  VIEWS.forEach(n => { $('#v-' + n).hidden = n !== v; });
+  document.querySelectorAll('nav a').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + v));
+}
+addEventListener('hashchange', rota); rota();
+
+desenharCadeia();
+conferirSelo().then(() => { $('#entrada').value = 'https://gl1na.tech/login'; conferir(); carregarTx(); rodarTestes(); });
+}
+</script>
+</body>
+</html>

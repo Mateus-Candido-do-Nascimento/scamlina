@@ -1,0 +1,15 @@
+// Gerado por ferramentas/assinar_registro.py — não edite à mão.
+// Qualquer alteração no conteúdo invalida a assinatura (o verificador mostra isso).
+var REGISTRO_ASSINADO = {
+  "conteudo": "{\"carteiras\":[{\"decimais\":18,\"endereco\":\"0x7a3c5e1b9d2f4a6c8e0b1d3f5a7c9e1b3d5fe91f\",\"rotulo\":\"Contrato da cota tokenizada GLN-USD\",\"simbolo\":\"GLN-USD\",\"tipo\":\"token\"},{\"decimais\":6,\"endereco\":\"0x4b2a9c8d7e6f5a4b3c2d1e0f9a8b7c6d5e4f3a21\",\"rotulo\":\"Contrato do dólar tokenizado USDt-teste\",\"simbolo\":\"USDt\",\"tipo\":\"token\"},{\"endereco\":\"0x9c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c93\",\"rotulo\":\"Estrutura de investimento (cofre que emite e resgata cotas)\",\"tipo\":\"cofre\"},{\"endereco\":\"0x1f9e8d7c6b5a4f3e2d1c0b9a8f7e6d5c4b3a2c0d\",\"rotulo\":\"Carteira de liquidação (recebe aportes em USDt)\",\"tipo\":\"liquidacao\"}],\"comunicados\":[{\"assunto\":\"Seu extrato de novembro está disponível no app\",\"canal\":\"e-mail\",\"codigo\":\"GLN-7K3F-92QA\",\"data\":\"2026-12-01\",\"pede_acao\":false},{\"assunto\":\"Atualização do regulamento: carência de resgate passa a 30 dias\",\"canal\":\"WhatsApp\",\"codigo\":\"GLN-Q8ZD-4M1T\",\"data\":\"2026-11-20\",\"pede_acao\":false},{\"assunto\":\"Confirmação do seu aporte de US$ 1.000 (cotas creditadas)\",\"canal\":\"e-mail\",\"codigo\":\"GLN-H2PX-7W5B\",\"data\":\"2026-11-28\",\"pede_acao\":false}],\"dominios\":[{\"host\":\"glina.tech\",\"uso\":\"Site institucional\"},{\"host\":\"app.glina.tech\",\"uso\":\"Área do investidor (login)\"},{\"host\":\"confere.glina.tech\",\"uso\":\"Este verificador\"},{\"host\":\"hacklabglina.com\",\"uso\":\"Hackathon Hacklab Glina\"}],\"emissor\":\"Glina — cenário fictício do Hacklab Glina 2026 (dados inventados)\",\"emitido_em\":\"2026-12-04T12:00:00Z\",\"perfis\":[{\"rede\":\"instagram\",\"usuario\":\"@glina.tech\"},{\"rede\":\"linkedin\",\"usuario\":\"company/glina\"}],\"regras_que_nunca_quebramos\":[\"Nunca pedimos senha, código de verificação ou as 12 palavras da carteira.\",\"Nunca pedimos Pix para conta de pessoa física.\",\"Nunca prometemos rentabilidade garantida.\",\"Todo comunicado oficial traz um código GLN-XXXX-XXXX que você confere aqui.\"],\"revogados\":[{\"motivo\":\"Carteira antiga desativada em 2026-10-01. Não envie nada para ela.\",\"valor\":\"0x5d4c3b2a1f0e9d8c7b6a5f4e3d2c1b0a9f8e7d6c\"},{\"motivo\":\"Subdomínio de campanha encerrada em 2026-09-30.\",\"valor\":\"promo.glina.tech\"}],\"telefones\":[{\"numero\":\"+551140028922\",\"uso\":\"Central de atendimento (só recebe ligações, nunca liga pedindo senha)\"},{\"numero\":\"+5511999990000\",\"uso\":\"WhatsApp oficial com selo verificado\"}],\"valido_ate\":\"2027-03-04T00:00:00Z\",\"versao\":3}",
+  "assinatura": "h01SvX9YzIcJcT15yb2mo4D5EPs1usKsgvwgpqXlfCufoCnAKn2fhtnZyBfIdO+S/kAbVLu1AfL4F+EnBJucgg==",
+  "chave_publica": {
+    "kty": "EC",
+    "crv": "P-256",
+    "x": "jxgsugNZA6t7on35McZ_FWvWKIbBQraZWuv1OPwg4W8",
+    "y": "N9LKzaPq2v5pUWwzLYmThu4vIooQXDjMjhHP8wwvh6s",
+    "ext": true
+  },
+  "algoritmo": "ECDSA P-256 / SHA-256"
+};
+if (typeof module !== 'undefined') module.exports = REGISTRO_ASSINADO;

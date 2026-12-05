@@ -1,0 +1,18 @@
+# Segredos nunca vão para o repositório
+ferramentas/.chave_privada.pem
+*.pem
+.env
+laboratorio/.env
+
+# Dados gerados em execução
+laboratorio/instance/
+laboratorio/uploads/
+laboratorio/*.db
+laboratorio/ledger_teste.json
+laboratorio/incidentes.log
+
+laboratorio/tests/.tmp_cadeia/
+__pycache__/
+.pytest_cache/
+.venv/
+node_modules/
