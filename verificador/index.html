@@ -128,7 +128,7 @@ tr.destaque td{background:var(--atbg);transition:background 1s}
 /* revisão de design: faixa de status, topo do verificador, veredito grande, blocos planos */
 .faixa{background:var(--card);border-bottom:1px solid var(--linha)}
 .faixa .in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:8px max(5vw,16px)}
-.faixa .cadeia{flex:1 1 320px;max-width:none;margin:0;padding:6px 2px;overflow:hidden;justify-content:flex-end;-webkit-mask:linear-gradient(90deg,#0000,#000 48px);mask:linear-gradient(90deg,#0000,#000 48px)}
+.faixa .cadeia{flex:1 1 0;max-width:none;margin:0;padding:6px 2px;overflow:hidden;justify-content:flex-end;-webkit-mask:linear-gradient(90deg,#0000,#000 48px);mask:linear-gradient(90deg,#0000,#000 48px)}
 .faixa .cadeia::-webkit-scrollbar{display:none}
 .faixa .aovivo{flex:none}
 .selo{flex:none;border-radius:99px;padding:6px 14px 6px 8px;font-size:13px;max-width:none;gap:8px;border:1px solid var(--linha)}
@@ -137,7 +137,7 @@ tr.destaque td{background:var(--atbg);transition:background 1s}
 .selo.mau{background:var(--pebg);border-color:var(--pe)}.selo.mau i{background:var(--pe)}
 .selo b{font-size:13px}
 .bloco{display:flex;flex-direction:column;align-items:center}
-.bloco .q{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font:700 13px "Exo 2",Inter,sans-serif;background:var(--card2);border:1.5px solid #6b5c49;color:var(--ink);transition:transform .2s}
+.bloco .q{min-width:38px;padding:0 6px;height:36px;border-radius:10px;display:grid;place-items:center;font:700 13px "Exo 2",Inter,sans-serif;background:var(--card2);border:1.5px solid #6b5c49;color:var(--ink);transition:transform .2s}
 .bloco:hover .q{transform:translateY(-2px);border-color:var(--bronze)}
 .bloco.ancora .q{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
 .bloco.recusado .q{background:var(--pebg);border-color:var(--pe);color:var(--pe)}
@@ -167,7 +167,7 @@ h2{font-size:28px}
 .grade.q1{grid-template-columns:minmax(0,1fr)}.q1 .tempo dd{max-width:80ch}
 .pisca{animation:pisca .45s cubic-bezier(.2,.8,.2,1)}@keyframes pisca{from{opacity:.35;transform:translateY(10px)}}@media(prefers-reduced-motion:reduce){.pisca{animation:none}}
 .titulo-r{font:700 21px/1.25 "Exo 2",Inter,sans-serif;margin:4px 0 6px}
-@media(max-width:600px){.faixa .aovivo{display:none}.faixa .in{padding-block:6px;gap:6px}.selo{width:100%}.veredito{gap:12px;padding:16px}.veredito i{width:44px;height:44px;font-size:24px}.veredito .risco{display:none}.chip{min-height:40px}button.pri.grande{width:100%}.topo-v .tag{font-size:16px}}
+@media(max-width:600px){.faixa .aovivo .dsk{display:none}.faixa .in{padding-block:6px;gap:6px}.selo{width:100%}.veredito{gap:12px;padding:16px}.veredito i{width:44px;height:44px;font-size:24px}.veredito .risco{display:none}.chip{min-height:40px}button.pri.grande{width:100%}.topo-v .tag{font-size:16px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -185,7 +185,7 @@ h2{font-size:28px}
   </nav>
 </div></header>
 <div class="faixa"><div class="in">
-  <span class="aovivo">Rede de teste ao vivo</span>
+  <span class="aovivo" title="Uma blockchain de teste roda no seu navegador. Cada quadrado é um bloco; o verde guarda o hash do registro oficial; vermelho é uma transação recusada pelo contrato."><span>Blockchain de teste<span class="dsk"> · cada quadrado é um bloco</span></span></span>
   <div class="cadeia" id="cadeia" aria-label="Últimos blocos da rede de teste (clique para abrir no explorador)"></div>
   <div class="selo" id="selo" role="status"><span>Conferindo a assinatura do registro oficial…</span></div>
 </div></div>
@@ -365,7 +365,7 @@ function desenharCadeia() {
     : AN ? AN.blocos.slice().reverse().map(b => ({numero: b.numero, hash: b.hash, ancora: b.numero === AN.bloco})) : [];
   $('#cadeia').innerHTML = lista.map(b =>
     '<button class="bloco' + (b.ancora ? ' ancora' : '') + (b.recusado ? ' recusado' : '') + (b.numero > ultimoVisto && ultimoVisto >= 0 ? ' novo' : '') + '" data-bloco="' + b.numero + '" title="bloco #' + b.numero + ' · ' + curto(b.hash) + (b.ancora ? ' · âncora do registro' : '') + '" aria-label="Abrir bloco ' + b.numero + ' no explorador">' +
-    '<span class="q">' + esc(b.numero) + '</span></button>').join('<span class="elo" aria-hidden="true"></span>');
+    '<span class="q">#' + esc(b.numero) + '</span></button>').join('<span class="elo" aria-hidden="true"></span>');
   if (lista.length) ultimoVisto = Math.max(ultimoVisto, lista[lista.length - 1].numero);
   const c = $('#cadeia'); c.scrollLeft = c.scrollWidth;
 }
@@ -450,7 +450,7 @@ async function conferirSelo() {
   registro = v.valido ? v.registro : null;
   const r = v.valido ? JSON.parse(conteudoAtual) : null;
   $('#selo').innerHTML = v.valido
-    ? '<i>✓</i><span><b>Registro oficial verificado</b> · ECDSA + ML-DSA-65 · v' + esc(r.versao) + (bateCadeia ? ' · âncora no bloco #' + esc(blocoAncora) : '') + '</span>'
+    ? '<i>✓</i><span><b>Registro oficial verificado</b> · ECDSA + ML-DSA-65 · v' + esc(r.versao) + (bateCadeia ? ' · gravado no bloco #' + esc(blocoAncora) + ' (verde)' : '') + '</span>'
     : '<i>!</i><span><b>Registro adulterado</b>' + (!ve.valido ? ' · ECDSA falhou' : '') + (!pq ? ' · ML-DSA falhou' : '') + (!bateCadeia ? ' · hash difere da blockchain' : '') + '</span>';
   if (AN) $('#ancora').innerHTML = [
     ['Rede', cadeia ? 'EVM no navegador (ethereumjs), mesmo bytecode do laboratório' : AN.rede], ['Contrato CotaGLN', '<code>' + esc(cadeia ? cadeia.endereco : AN.contrato) + '</code>'],
