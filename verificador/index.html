@@ -94,7 +94,7 @@ code,pre{font-family:var(--mono)}code{overflow-wrap:anywhere;font-size:12.5px}
 .metricas b{display:block;font-size:clamp(28px,4vw,36px);line-height:1.1}
 .passos{counter-reset:p;list-style:none;padding:0}
 .passos li{counter-increment:p;position:relative;padding:0 0 14px 56px}
-.passos li::before{content:counter(p);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:12px;background:var(--cafe);color:#f4f2ed;display:grid;place-items:center;font-weight:700;font-family:"Exo 2"}
+.passos li::before{content:counter(p);position:absolute;left:0;top:-4px;width:38px;height:38px;border-radius:11px;background:var(--bronze);color:#241f1b;font-size:18px;display:grid;place-items:center;font-weight:700;font-family:"Exo 2"}
 .tempo{display:grid;grid-template-columns:90px minmax(0,1fr);gap:4px 16px}
 .tempo dt{font-weight:700;color:var(--bronze);white-space:nowrap;font-family:var(--mono);font-size:14px}
 .tempo dd{margin:0 0 10px}
@@ -128,7 +128,7 @@ tr.destaque td{background:var(--atbg);transition:background 1s}
 /* revisão de design: faixa de status, topo do verificador, veredito grande, blocos planos */
 .faixa{background:var(--card);border-bottom:1px solid var(--linha)}
 .faixa .in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:8px max(5vw,16px)}
-.faixa .cadeia{flex:1 1 320px;max-width:none;margin:0;padding:6px 2px;scrollbar-width:none}
+.faixa .cadeia{flex:1 1 320px;max-width:none;margin:0;padding:6px 2px;overflow:hidden;justify-content:flex-end;-webkit-mask:linear-gradient(90deg,#0000,#000 48px);mask:linear-gradient(90deg,#0000,#000 48px)}
 .faixa .cadeia::-webkit-scrollbar{display:none}
 .faixa .aovivo{flex:none}
 .selo{flex:none;border-radius:99px;padding:6px 14px 6px 8px;font-size:13px;max-width:none;gap:8px;border:1px solid var(--linha)}
