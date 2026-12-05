@@ -1,5 +1,5 @@
 // Grava o vídeo pitch do ScamLina dirigindo o próprio site num navegador real (Edge via Playwright),
-// com narração em pt-BR (voz do Windows), legendas e cursor visível. Junta tudo com ffmpeg.
+// com legendas e cursor visível. A voz pt-BR do Windows marca o ritmo das cenas (entra no vídeo só com --com-voz).
 //   npm run video        (precisa de playwright-core e ffmpeg-static instalados)
 import { chromium } from 'playwright-core';
 import ffmpeg from 'ffmpeg-static';
@@ -166,5 +166,7 @@ const filtros = CENAS.map((c, i) => `[${i + 1}:a]aresample=48000,adelay=${c.inic
   ';' + CENAS.map((_, i) => `[a${i}]`).join('') + `amix=inputs=${CENAS.length}:normalize=0,apad[voz]`;
 args.push('-filter_complex', filtros, '-map', '0:v', '-map', '[voz]', '-t', String(total / 1000),
   '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', saida);
-execFileSync(ffmpeg, args, { stdio: ['ignore', 'ignore', 'inherit'] });
+// Padrão: só legendas (a voz serve para dar o ritmo de cada cena). Com --com-voz, a narração entra no vídeo.
+const COM_VOZ = process.argv.includes('--com-voz');
+execFileSync(ffmpeg, COM_VOZ ? args : ['-y', '-i', webm, '-t', String(total / 1000), '-c:v', 'copy', '-an', '-movflags', '+faststart', saida], { stdio: ['ignore', 'ignore', 'inherit'] });
 console.log('vídeo pronto:', saida, (total / 1000).toFixed(1) + ' s');

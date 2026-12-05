@@ -2,7 +2,7 @@
 
 **Hacklab Glina 2026 · Desafio 10: "Não caia no golpe nem deixe invadir"**
 
-**Site:** https://mateus-candido-do-nascimento.github.io/scamlina/ · **Vídeo pitch:** [`video/scamlina-pitch.mp4`](video/scamlina-pitch.mp4) (2min37s, narrado)
+**Site:** https://mateus-candido-do-nascimento.github.io/scamlina/ · **Vídeo pitch:** [`video/scamlina-pitch.mp4`](video/scamlina-pitch.mp4) (2min36s, legendado)
 
 > Isso é mesmo da Glina? Confira em 10 segundos, antes de clicar, pagar ou assinar.
 > E o sistema que escreve na blockchain? Mostramos as portas abertas e provamos, com testes, que fechamos cada uma.
@@ -115,9 +115,9 @@ node ferramentas/assinar_pq.mjs          # ML-DSA-65: segunda assinatura, pós-q
 python blockchain/ancorar.py             # novo hash ancorado + artefato do contrato
 ```
 
-Para regravar o vídeo (Edge + voz pt-BR do Windows + ffmpeg):
+Para regravar o vídeo (Edge + ffmpeg; a voz pt-BR do Windows só marca o ritmo das cenas):
 ```bash
-npm run video        # dirige o site, narra, legenda e gera video/scamlina-pitch.mp4
+npm run video        # dirige o site, legenda e gera video/scamlina-pitch.mp4 (sem voz; use -- --com-voz para narrar)
 ```
 
 ## Resultados
@@ -179,7 +179,7 @@ docs/          PROTOCOLO.md, RELATORIO_LABORATORIO.md, ENTREGA.md
 
 ## Uso de IA
 
-O código, os testes e os rascunhos dos documentos foram gerados com o **Claude (Anthropic)**, que também executou os testes e produziu os números apresentados. O participante escolheu o desafio, definiu o escopo e deu as direções do projeto (incluindo blockchain local, identidade visual e a parte pós-quântica). O vídeo foi gravado pelo Claude dirigindo o próprio site num navegador, com voz sintetizada do Windows. Nenhum dado pessoal real foi usado no cenário.
+O código, os testes e os rascunhos dos documentos foram gerados com o **Claude (Anthropic)**, que também executou os testes e produziu os números apresentados. O participante escolheu o desafio, definiu o escopo e deu as direções do projeto (incluindo blockchain local, identidade visual e a parte pós-quântica). O vídeo foi gravado pelo Claude dirigindo o próprio site num navegador, só com legendas. Nenhum dado pessoal real foi usado no cenário.
 
 ## Licença
 
