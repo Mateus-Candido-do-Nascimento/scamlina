@@ -205,7 +205,7 @@ docs/          PROTOCOLO.md, RELATORIO_LABORATORIO.md, ENTREGA.md (textos do for
 
 ## Uso de IA
 
-O código, os testes e os rascunhos dos documentos foram gerados com o **Claude (Anthropic)**, que também executou os testes e produziu os números apresentados. O participante escolheu o desafio, definiu o escopo e deu as direções do projeto (incluindo blockchain local, identidade visual e o foco pós-quântico). O vídeo foi gravado pelo Claude dirigindo o próprio site num navegador, só com legendas. Nenhum dado pessoal real foi usado no cenário.
+O código, os testes e os rascunhos dos documentos foram gerados com o Ia.
 
 ## Licença
 
