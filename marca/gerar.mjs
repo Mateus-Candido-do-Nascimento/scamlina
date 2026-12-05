@@ -61,9 +61,9 @@ const CLARO = { fundo: '#f4f2ed', texto: '#241f1b', aro1: '#b8956a', aro2: '#be9
 const ESCURO = { fundo: '#1c1815', texto: '#f2efe7', aro1: '#e0c39a', aro2: '#c99a87', vidro1: '#3a322b', vidro2: '#1f1a16',
   m1: '#f2b2a6', m2: '#e07f70', fantasma: '#f2efe722', grade: '#cfaf85', gradeOp: 0.5, qubit: '#f2b2a6' };
 
-function logo(p, t) {
+function logo(p, t, semFundo = false) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} 320" width="${W}" height="320" role="img" aria-label="SCAN, SCAM">
-${defs(p, t)}<rect width="${W}" height="320" fill="${t.fundo}"/>
+${defs(p, t)}${semFundo ? '' : `<rect width="${W}" height="320" fill="${t.fundo}"/>`}
 <g fill="none" stroke="${t.texto}" stroke-width="28" stroke-linejoin="round" stroke-linecap="round">
  <path d="M128 98 C120 82 104 80 86 80 C62 80 46 94 46 118 C46 142 64 150 88 158 C114 166 132 176 132 202 C132 226 114 240 88 240 C66 240 50 232 42 214"/>
  <path transform="translate(18 0)" d="M300 112 A80 80 0 1 0 300 208"/>
@@ -81,7 +81,10 @@ ${defs(p, ESCURO)}<radialGradient id="${p}fundo" cx="50%" cy="45%" r="70%"><stop
 }
 
 const claro = logo('c', CLARO), escuro = logo('e', ESCURO);
-for (const [nome, svg] of [['scanm-claro', claro], ['scanm-escuro', escuro], ['scanm-icone', icone()]])
+// sem fundo: o texto usa currentColor e se adapta ao tema claro/escuro do site
+const marca = logo('tb', { ...CLARO, texto: 'currentColor' }, true).replace('viewBox="0 0 760 320" width="760" height="320"', 'viewBox="28 40 720 280"');
+const marcaEscura = logo('ce', ESCURO, true).replace('viewBox="0 0 760 320" width="760" height="320"', 'viewBox="28 40 720 280"');
+for (const [nome, svg] of [['scanm-claro', claro], ['scanm-escuro', escuro], ['scanm-icone', icone()], ['scanm-marca', marca], ['scanm-marca-escura', marcaEscura]])
   writeFileSync(join(D, nome + '.svg'), svg);
 writeFileSync(join(D, 'previa.html'), `<!doctype html><style>body{margin:0;background:#eae6dc;width:${W}px}svg{display:block}.i{display:flex;gap:24px;padding:24px}.i svg{width:200px;height:200px}.i svg.p{width:48px;height:48px}</style>${claro}${escuro}<div class="i">${icone('x')}${icone('y').replace('<svg ', '<svg class="p" ')}</div>`);
 console.log('logo gerado em', D);

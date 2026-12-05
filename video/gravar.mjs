@@ -13,7 +13,7 @@ const TMP = join(AQUI, '.tmp');
 rmSync(TMP, { recursive: true, force: true }); mkdirSync(join(TMP, 'voz'), { recursive: true });
 const SITE = pathToFileURL(join(AQUI, '..', 'verificador', 'index.html')).href;
 const LAB = pathToFileURL(join(AQUI, 'laboratorio.html')).href;
-const ICONE = readFileSync(join(AQUI, '..', 'marca', 'scanm-icone.svg'), 'utf8');
+const ICONE = readFileSync(join(AQUI, '..', 'marca', 'scanm-marca-escura.svg'), 'utf8').split(String.fromCharCode(10)).join('');
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // ---------- página do laboratório: saída real do pytest ----------
@@ -33,7 +33,7 @@ writeFileSync(join(AQUI, 'laboratorio.html'), `<!doctype html><meta charset="utf
 const CENAS = [
   { id: '00-capa', legenda: 'Golpista: “sou seu assessor, mudei de número, faz um Pix”. Como saber se é mesmo da Glina?',
     fala: 'Mensagem no celular: sou seu assessor da Glina, mudei de número, faz um Pix. É verdade? Este é o ScamLina.',
-    acao: async (p) => { await capa(p, 'Não caia no golpe nem deixe invadir', 'Hacklab Glina 2026 · Desafio 10'); } },
+    acao: async (p) => { await capa(p, 'Verificador antigolpe pronto para a era pós-quântica', 'Hacklab Glina 2026 · Desafio 10'); } },
   { id: '01-link', legenda: 'Cole o que recebeu. “gl1na.tech” troca o i pelo número 1: perigo.',
     fala: 'Cole o que recebeu. Este link troca o i pelo número um. Comparado ao registro oficial, assinado pela empresa, é perigo.',
     acao: async (p) => { await tirarCapa(p); await p.fill('#entrada', ''); await clicar(p, '#entrada'); await p.type('#entrada', 'https://gl1na.tech/login', { delay: 70 }); await clicar(p, '#conferir'); } },
@@ -45,18 +45,15 @@ const CENAS = [
     acao: async (p) => { await rolar(p, 'body', 'start'); await clicar(p, 'nav a[href="#assinar"]'); await espera(800);
       const v = await p.$eval('#txex', (s) => [...s.options].find((o) => /ilimitada a desconhecido/i.test(o.text)).value);
       await clicar(p, '#txex'); await p.selectOption('#txex', v); await espera(1800); await rolar(p, '#txres table', 'center'); } },
-  { id: '04-explorador', legenda: 'Uma EVM de verdade no navegador, executando o contrato Solidity CotaGLN. Cada transação vira um bloco.',
-    fala: 'Agora, a blockchain: o contrato Solidity CotaGLN roda numa máquina virtual Ethereum de verdade, dentro do navegador. Cada transação vira um bloco.',
-    acao: async (p) => { await rolar(p, 'body', 'start'); await clicar(p, 'nav a[href="#explorador"]'); await espera(1500); await rolar(p, '#kpis', 'center'); } },
-  { id: '05-ataque', legenda: 'Painel invadido manda emitir 20.000 cotas: o contrato recusa. Atacante também é barrado.',
-    fala: 'Painel invadido mandando emitir vinte mil cotas? O contrato recusa. Atacante emitindo para si mesmo? Barrado também. As tentativas ficam na cadeia, em vermelho.',
-    acao: async (p) => { await rolar(p, '#ataques', 'center'); await clicar(p, '#ataques [data-a="limite"]'); await espera(4200); await clicar(p, '#ataques [data-a="atacante"]'); await espera(3000); await rolar(p, 'body', 'start'); } },
-  { id: '06-quantico', legenda: 'Pós-quântico: o registro já tem dupla assinatura, ECDSA + ML-DSA-65 (FIPS 204).',
-    fala: 'E fomos além: computadores quânticos vão quebrar as assinaturas de hoje. A Hyperliquid só vai propor a troca em 2027. O ScamLina já assina o registro também com M L D S A sessenta e cinco, o padrão pós-quântico do NIST.',
-    acao: async (p) => { await rolar(p, '#quantico', 'start'); await espera(5000); await rolar(p, '#tabexpostas', 'center'); } },
-  { id: '07-adulterado', legenda: 'Registro adulterado: as duas assinaturas falham e o hash não bate com a blockchain.',
-    fala: 'Registro adulterado? As duas assinaturas falham, o hash não bate com a blockchain, e o ScamLina se recusa a responder.',
-    acao: async (p) => { await rolar(p, 'body', 'start'); await clicar(p, 'nav a[href="#registro"]'); await espera(900); await rolar(p, '#adulterar', 'center'); await clicar(p, '#adulterar'); await espera(1200); await rolar(p, 'body', 'start'); await espera(3500); await p.click('#restaurar'); } },
+  { id: '04-momento', legenda: 'Dez/2026: a Hyperliquid anuncia a troca do ECDSA por assinatura pós-quântica. O golpe do futuro é falsificar a assinatura oficial.',
+    fala: 'O momento atual: a Hyperliquid anunciou que vai trocar o E C D S A por assinatura pós-quântica. Computadores quânticos vão quebrar a assinatura de hoje, e o golpe do futuro é falsificar a assinatura oficial da empresa.',
+    acao: async (p) => { await rolar(p, 'body', 'start'); await clicar(p, 'nav a[href="#quantico"]'); await espera(1200); await rolar(p, '#v-quantico .tempo', 'center'); } },
+  { id: '05-simulacao', legenda: 'Simulação: ECDSA quebrada. Um verificador comum diz OFICIAL para o golpista. O ScamLina recusa: a ML-DSA-65 não bate.',
+    fala: 'Simulamos o ataque: com a assinatura clássica forjada, um verificador comum diria oficial para a carteira do golpista. O ScamLina confere também a M L D S A sessenta e cinco, o padrão pós-quântico do NIST, e recusa o registro.',
+    acao: async (p) => { await rolar(p, '#qsim', 'center'); await clicar(p, '#qsim'); await espera(1500); await rolar(p, '#qres .grade', 'center'); await espera(4500); await rolar(p, '#qres .lina', 'center'); } },
+  { id: '06-contrato', legenda: 'O contrato Solidity roda numa EVM no navegador. Painel invadido manda emitir 20.000 cotas: o contrato recusa.',
+    fala: 'E a blockchain é de verdade: o contrato Solidity roda numa máquina virtual Ethereum dentro do navegador. Painel invadido mandando emitir vinte mil cotas? O contrato recusa, e a tentativa fica na cadeia, em vermelho.',
+    acao: async (p) => { await rolar(p, 'body', 'start'); await clicar(p, 'nav a[href="#explorador"]'); await espera(1000); await rolar(p, '#ataques', 'center'); await clicar(p, '#ataques [data-a="limite"]'); await espera(3500); await rolar(p, 'body', 'start'); } },
   { id: '08-testes', legenda: '35/36 acertos · 21/21 golpes detectados · 0 falsos positivos.',
     fala: 'Resultado: trinta e cinco de trinta e seis acertos, todos os golpes detectados e zero falsos positivos.',
     acao: async (p) => { await clicar(p, 'nav a[href="#testes"]'); await espera(900); await rolar(p, '#metricas', 'center'); } },
@@ -66,9 +63,9 @@ const CENAS = [
   { id: '10-protocolo', legenda: 'Golpe em andamento: detectar, revogar no registro assinado, conter, comunicar, cuidar das vítimas.',
     fala: 'Golpe em andamento? Protocolo de trinta minutos: detectar, revogar no registro, conter, comunicar e cuidar das vítimas.',
     acao: async (p) => { await p.goto(SITE + '#protocolo'); await prepararPagina(p); await espera(2500); await rolar(p, '.tempo', 'center'); } },
-  { id: '11-fim', legenda: 'Confira antes de agir. Entenda antes de assinar. Prove que fechou as portas.',
-    fala: 'ScamLina: confira antes de agir, entenda antes de assinar, e prove que fechou as portas.',
-    acao: async (p) => { await capa(p, 'Confira antes de agir. Entenda antes de assinar.', 'mateus-candido-do-nascimento.github.io/scamlina'); } },
+  { id: '11-fim', legenda: 'Confira antes de agir. Entenda antes de assinar. Pronto para a era pós-quântica.',
+    fala: 'ScamLina: confira antes de agir, entenda antes de assinar. Pronto para a era pós-quântica.',
+    acao: async (p) => { await capa(p, 'Pronto para a era pós-quântica.', 'mateus-candido-do-nascimento.github.io/scamlina'); } },
 ];
 
 // ---------- narração ----------
@@ -89,13 +86,13 @@ async function prepararPagina(p) {
   #cur{position:fixed;z-index:100;width:22px;height:22px;border-radius:50%;border:3px solid #a0805a;background:rgba(160,128,90,.25);left:640px;top:360px;transform:translate(-50%,-50%);transition:left .55s cubic-bezier(.3,.7,.2,1),top .55s cubic-bezier(.3,.7,.2,1);pointer-events:none}
   #cur.click{animation:cl .35s}@keyframes cl{50%{transform:translate(-50%,-50%) scale(1.8);background:rgba(160,128,90,.55)}}
   #capa{position:fixed;inset:0;z-index:98;background:radial-gradient(circle at 50% 40%,#3a2f27,#16120f);display:grid;place-content:center;justify-items:center;text-align:center;color:#f4f2ed;gap:12px;transition:opacity .6s}
-  #capa svg{width:150px;height:150px}#capa h1{font:700 52px "Exo 2",sans-serif;margin:8px 0 0}#capa h1 b{color:#cfaf85}#capa h2{font:600 26px Inter,sans-serif;margin:0;color:#e6d8c6}#capa p{font:16px Inter;color:#c0b8ab;margin:0}` });
+  #capa svg{width:520px;height:auto;margin-bottom:10px}#capa h1{font:700 52px "Exo 2",sans-serif;margin:8px 0 0}#capa h1 b{color:#cfaf85}#capa h2{font:600 26px Inter,sans-serif;margin:0;color:#e6d8c6}#capa p{font:16px Inter;color:#c0b8ab;margin:0}` });
   await p.evaluate(() => { for (const id of ['leg', 'cur']) if (!document.getElementById(id)) { const d = document.createElement('div'); d.id = id; document.body.append(d); } });
 }
 const legenda = (p, t) => p.evaluate((t) => { document.getElementById('leg').textContent = t; }, t);
 async function capa(p, titulo, sub) {
   await p.evaluate(([svg, titulo, sub]) => { let c = document.getElementById('capa'); if (!c) { c = document.createElement('div'); c.id = 'capa'; document.body.append(c); }
-    c.style.opacity = 1; c.innerHTML = svg + '<h1>Scam<b>Lina</b></h1><h2>' + titulo + '</h2><p>' + sub + '</p>'; }, [ICONE, titulo, sub]);
+    c.style.opacity = 1; c.innerHTML = svg + '<h2>' + titulo + '</h2><p>' + sub + '</p>'; }, [ICONE, titulo, sub]);
 }
 const tirarCapa = (p) => p.evaluate(() => { const c = document.getElementById('capa'); if (c) { c.style.opacity = 0; setTimeout(() => c.remove(), 650); } });
 async function clicar(p, sel) {
@@ -121,7 +118,7 @@ await pg.goto(SITE);
 console.log('site carregado');
 await prepararPagina(pg);
 await pg.waitForFunction(() => /ao vivo/.test(document.getElementById('evmstatus')?.textContent || ''), null, { timeout: 30000 });
-await capa(pg, 'Não caia no golpe nem deixe invadir', 'Hacklab Glina 2026 · Desafio 10');
+await capa(pg, 'Verificador antigolpe pronto para a era pós-quântica', 'Hacklab Glina 2026 · Desafio 10');
 await espera(800);
 console.log('EVM pronta, gravando');
 mkdirSync(join(TMP, 'q'));

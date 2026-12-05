@@ -2,9 +2,10 @@
 
 **Hacklab Glina 2026 · Desafio 10: "Não caia no golpe nem deixe invadir"**
 
-**Site:** https://mateus-candido-do-nascimento.github.io/scamlina/ · **Vídeo pitch:** [`video/scamlina-pitch.mp4`](video/scamlina-pitch.mp4) (2min36s, legendado)
+**Site:** https://mateus-candido-do-nascimento.github.io/scamlina/ · **Vídeo pitch:** [`video/scamlina-pitch.mp4`](video/scamlina-pitch.mp4) (2min31s, legendado)
 
 > Isso é mesmo da Glina? Confira em 10 segundos, antes de clicar, pagar ou assinar.
+> Pronto para a era pós-quântica: o registro oficial é assinado com ECDSA + ML-DSA-65 (NIST FIPS 204).
 > E o sistema que escreve na blockchain? Mostramos as portas abertas e provamos, com testes, que fechamos cada uma.
 
 Cenário e dados **100% fictícios**. Nenhum sistema real foi testado. O ScamLina explica e alerta, mas não recomenda investimentos.
@@ -12,6 +13,8 @@ Cenário e dados **100% fictícios**. Nenhum sistema real foi testado. O ScamLin
 ## O problema
 
 Golpistas se passam por assessores e pela empresa: perfis falsos, domínios parecidos, PDFs com logo. O golpe mais caro em cripto nem é o link, e sim a **permissão assinada** sem entender. E, do outro lado, ninguém precisa quebrar a blockchain: basta invadir o sistema comum que escreve nela.
+
+**E o próximo golpe já tem data para começar.** Em 04/12/2026 a Hyperliquid anunciou que vai propor, no 1º trimestre de 2027, a troca do ECDSA da sua rede por assinatura pós-quântica ([Cointelegraph Brasil](https://cointelegraph.com.br/news/hyperliquid-post-quantum-technical-proposal-q1-2027)). Todo verificador antigolpe depende de uma assinatura digital, e quase todas usam ECDSA. Quando um computador quântico quebrar a ECDSA, quem tiver a chave da empresa fabrica comunicados "oficiais" perfeitos, e o verificador passa a confirmar o golpe. **O golpe do futuro é falsificar a assinatura oficial.** O ScamLina foi feito para os dois momentos.
 
 ## A solução, em cinco partes
 
@@ -67,11 +70,13 @@ Regras e testes:
   - O **contrato recusa 1.000.000 de cotas** mesmo com o painel vulnerável (`ValorForaDoLimite`).
   - A chave roubada esbarra no **teto diário**, e a empresa **troca o emissor**.
 
-### 4. Pós-quântico
+### 4. Pós-quântico (aba própria no site)
 
 Em 04/12/2026 a Hyperliquid anunciou que vai propor, no 1º trimestre de 2027, a troca do seu ECDSA secp256k1 por assinatura resistente a computação quântica ([Cointelegraph Brasil](https://cointelegraph.com.br/news/hyperliquid-post-quantum-technical-proposal-q1-2027)). O ScamLina já faz isso no que controla:
 - **Assinatura híbrida do registro oficial:** ECDSA P-256 + **ML-DSA-65** (FIPS 204, reticulados), feita por `ferramentas/assinar_pq.mjs`. O registro só vale se as duas conferirem. Hoje a ECDSA protege. Quando um computador quântico quebrar a ECDSA (algoritmo de Shor), a ML-DSA continua valendo.
-- **Painel de prontidão quântica** no Explorador: o estado de cada camada (ECDSA, ML-DSA, âncora SHA-256, carteiras EVM) e a lista de **carteiras com chave pública exposta**. Quem já assinou transação publicou a chave na cadeia, e por isso será alvo quando houver computador quântico.
+- **Simulação do ataque quântico:** com a ECDSA "forjada", um verificador comum diria OFICIAL para a carteira do golpista. O ScamLina confere a ML-DSA de verdade no navegador, ela não bate, e o registro é recusado.
+- **Linha do tempo do momento atual:** CNSA 2.0 da NSA (2022, migração até 2035), padrões FIPS 203/204/205 do NIST (ago/2024) e o anúncio da Hyperliquid (dez/2026).
+- **Painel de prontidão quântica:** o estado de cada camada (ECDSA, ML-DSA, âncora SHA-256, carteiras EVM) e a lista de **carteiras com chave pública exposta**. Quem já assinou transação publicou a chave na cadeia, e por isso será alvo quando houver computador quântico.
 - O logo traz a ideia: dentro da lente há uma grade de pontos (o reticulado da ML-DSA) e, em volta, uma órbita com um qubit.
 
 ### 5. Protocolo (`docs/PROTOCOLO.md`)
