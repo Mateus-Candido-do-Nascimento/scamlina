@@ -16,3 +16,5 @@ __pycache__/
 .pytest_cache/
 .venv/
 node_modules/
+ferramentas/.chave_pq.semente
+video/.tmp/
